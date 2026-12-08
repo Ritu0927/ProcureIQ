@@ -1,0 +1,20 @@
+# Local application, synthetic fixture builder, and portfolio regression tests.
+# Source acquisition, OCR and Spark experiments have separate requirement files.
+-r requirements.txt
+fastapi==0.165.0
+uvicorn==0.54.0
+pydantic==2.14.4
+langgraph==1.2.25
+networkx==3.7
+faiss-cpu==1.13.2
+numpy==2.3.5
+onnxruntime==1.32.0
+tokenizers==0.23.3
+scikit-learn==1.8.0
+joblib==1.6.0
+PyMuPDF==1.26.7
+Pillow==13.0.0
+ollama==0.6.1
+openai==2.28.0
+pytest==9.0.3
+httpx==0.29.0

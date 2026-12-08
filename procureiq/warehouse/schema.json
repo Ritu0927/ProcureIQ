@@ -1,0 +1,182 @@
+{
+  "notices": {
+    "source": "notices",
+    "sheet": null,
+    "headers": [
+      "ID",
+      "URL",
+      "Notice Type",
+      "Publication Date",
+      "Project ID",
+      "Bid Description",
+      "Procurement Category",
+      "Procurement Method",
+      "Deadline Date",
+      "Country Code",
+      "Country Name",
+      "Region",
+      "Sector",
+      "Publication - Fiscal year",
+      "Publication - Calendar year"
+    ]
+  },
+  "awards": {
+    "source": "awards",
+    "sheet": null,
+    "headers": [
+      "As of Date",
+      "Fiscal Year",
+      "Region",
+      "Borrower Country / Economy",
+      "Borrower Country / Economy Code",
+      "Project ID",
+      "Project Name",
+      "Project Global Practice",
+      "Procurement Category",
+      "Procurement Method",
+      "WB Contract Number",
+      "Contract Description",
+      "Borrower Contract Reference Number",
+      "Contract Signing Date",
+      "Supplier ID",
+      "Supplier",
+      "Supplier Country / Economy",
+      "Supplier Country / Economy Code",
+      "Supplier Contract Amount (USD)",
+      "Review type",
+      "Contract signed - Calendar year"
+    ]
+  },
+  "major_awards": {
+    "source": "major_awards",
+    "sheet": null,
+    "headers": [
+      "As of Date",
+      "Fiscal Year",
+      "Region",
+      "Borrower Country / Economy",
+      "Project ID",
+      "Project Name",
+      "Project Global Practice",
+      "Procurement Category",
+      "Procurement Method",
+      "Contract Number",
+      "Contract Description",
+      "Borrower Contract Reference Number",
+      "Contract Signing Date",
+      "Supplier",
+      "Supplier Country / Economy",
+      "Supplier Contract Amount (US$)",
+      "Contract signed - Calendar year"
+    ]
+  },
+  "projects": {
+    "source": "projects",
+    "sheet": "World Bank Projects",
+    "headers": [
+      "Project ID",
+      "Region",
+      "Country",
+      "Project Status",
+      "Last Stage Reached Name",
+      "Project Name",
+      "Project Development Objective ",
+      "Implementing Agency",
+      "Public Disclosure Date",
+      "Board Approval Date",
+      "Loan Effective Date",
+      "Project Closing Date",
+      "Current Project Cost",
+      "IBRD Commitment",
+      "IDA Commitment",
+      "Grant Amount",
+      "Total IBRD, IDA and Grant Commitment",
+      "Borrower",
+      "Lending Instrument",
+      "Environmental Assessment Category",
+      "Environmental and Social Risk",
+      "Associated Project",
+      "Consultant Services Required",
+      "Last Update Date",
+      "Financing Type"
+    ],
+    "publisher_fields": [
+      "id",
+      "regionname",
+      "countryshortname",
+      "status",
+      "last_stage_reached_name",
+      "project_name",
+      "pdo",
+      "impagency",
+      "public_disclosure_date",
+      "boardapprovaldate",
+      "loan_effective_date",
+      "closingdate",
+      "curr_project_cost",
+      "curr_ibrd_commitment",
+      "idacommamt",
+      "grantamt",
+      "curr_total_commitment",
+      "borrower",
+      "lendinginstr",
+      "envassesmentcategorycode",
+      "esrc_ovrl_risk_rate",
+      "supplementprojectflg",
+      "cons_serv_reqd_ind",
+      "proj_last_upd_date",
+      "projectfinancialtype"
+    ]
+  },
+  "themes": {
+    "source": "projects",
+    "sheet": "Themes",
+    "headers": [
+      "Project ID",
+      "Level 1",
+      "Percentage 1",
+      "Level 2",
+      "Percentage 2",
+      "Level 3",
+      "Percentage 3"
+    ]
+  },
+  "sectors": {
+    "source": "projects",
+    "sheet": "Sectors",
+    "headers": [
+      "Project ID",
+      "Major Sector",
+      "Sector",
+      "Sector Percent"
+    ]
+  },
+  "geo_locations": {
+    "source": "projects",
+    "sheet": "GEO Locations",
+    "headers": [
+      "Project ID",
+      "GEO Loc ID",
+      "Place ID",
+      "WBG Country Key",
+      "GEO Loc Name",
+      "GEO Latitude Number",
+      "GEO Longitude Number",
+      "Admin Unit1 Name",
+      "Admin Unit2 Name"
+    ]
+  },
+  "financers": {
+    "source": "projects",
+    "sheet": "Financers",
+    "headers": [
+      "Project",
+      "Name",
+      "Current Amount",
+      "Amount (USD)",
+      "Financer ID",
+      "Currency",
+      "Project Financial Type"
+    ]
+  }
+}

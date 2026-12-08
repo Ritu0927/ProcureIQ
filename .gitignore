@@ -1,0 +1,38 @@
+# Local credentials, review state, and IDE files
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+.idea/
+.DS_Store
+
+# Source data, evaluation artifacts, models and generated demo state
+/data/
+/reports/
+/dist/
+*.duckdb
+*.duckdb.wal
+*.sqlite
+*.sqlite-*
+*.parquet
+*.onnx
+*.npz
+*.gguf
+*.zip
+
+# Python and JavaScript build/test output
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+htmlcov/
+node_modules/
+.next/
+playwright-report/
+test-results/
+*.tsbuildinfo
+*.log
+
+/databricks/import/

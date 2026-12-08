@@ -1,0 +1,3 @@
+-r requirements-copilot.txt
+databricks-sql-connector==4.2.5
+mlflow-skinny==3.10.0

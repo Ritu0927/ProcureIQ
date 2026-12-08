@@ -1,0 +1,6 @@
+{
+  "awards": {"landing": "https://financesone.worldbank.org/d/DS00005", "url": "https://financesonefiles.worldbank.org/f-one/DS00005/RS00005/Contract_Awards_in_Investment_Project_Financing__Since_FY_2020_.csv", "format": "csv"},
+  "notices": {"landing": "https://financesone.worldbank.org/d/DS00979", "url": "https://financesonefiles.worldbank.org/f-one/DS00979/RS00909/Procurement_Notice.csv", "format": "csv"},
+  "projects": {"landing": "https://datacatalog.worldbank.org/search/dataset/0037800/world-bank-projects-operations", "url": "https://search.worldbank.org/api/v3/projects/all.xlsx", "format": "xlsx"},
+  "major_awards": {"landing": "https://financesone.worldbank.org/d/DS01004", "url": "https://financesonefiles.worldbank.org/f-one/DS01004/RS00934/Contract_Awards_in_Investment_Project_Financing__since_FY_2001___FY_2016_.csv", "format": "csv"}
+}

@@ -1,0 +1,3 @@
+# Optional local native SQL and Delta checks. Databricks provides Spark in its runtime.
+-r requirements.txt
+pyspark==4.0.1

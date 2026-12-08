@@ -1,0 +1,7 @@
+-r requirements-documents.txt
+scikit-learn==1.8.0
+docling==2.154.0
+# Existing parser benchmark, retrieval cache, and experiment chart dependencies.
+Pillow==13.0.0
+joblib==1.6.0
+matplotlib==3.10.8

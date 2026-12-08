@@ -1,0 +1,23 @@
+{
+  "name": "ProcureIQ Phase 6B public pilot",
+  "max_concurrent_runs": 1,
+  "parameters": [
+    {"name":"catalog","default":""},
+    {"name":"expected_release","default":""},
+    {"name":"bronze","default":"piq_bronze"},
+    {"name":"silver","default":"piq_silver"},
+    {"name":"gold","default":"piq_gold"},
+    {"name":"intelligence","default":"piq_intelligence"},
+    {"name":"experiment","default":"piq_experiment"},
+    {"name":"package","default":"procureiq_6b"},
+    {"name":"volume","default":"public_upload"}
+  ],
+  "tasks": [
+    {"task_key":"bronze","timeout_seconds":900,"notebook_task":{"notebook_path":"/Workspace/Shared/YourPortfolioWorkspace/02_bronze","source":"WORKSPACE"}},
+    {"task_key":"silver","depends_on":[{"task_key":"bronze"}],"timeout_seconds":900,"notebook_task":{"notebook_path":"/Workspace/Shared/YourPortfolioWorkspace/03_silver","source":"WORKSPACE"}},
+    {"task_key":"gold","depends_on":[{"task_key":"silver"}],"timeout_seconds":900,"notebook_task":{"notebook_path":"/Workspace/Shared/YourPortfolioWorkspace/04_gold","source":"WORKSPACE"}},
+    {"task_key":"quality","depends_on":[{"task_key":"gold"}],"timeout_seconds":900,"notebook_task":{"notebook_path":"/Workspace/Shared/YourPortfolioWorkspace/05_data_quality","source":"WORKSPACE"}},
+    {"task_key":"evidence","depends_on":[{"task_key":"quality"}],"timeout_seconds":900,"notebook_task":{"notebook_path":"/Workspace/Shared/YourPortfolioWorkspace/06_knowledge_graph","source":"WORKSPACE"}},
+    {"task_key":"validation","depends_on":[{"task_key":"evidence"}],"timeout_seconds":900,"notebook_task":{"notebook_path":"/Workspace/Shared/YourPortfolioWorkspace/07_release_validation","source":"WORKSPACE"}}
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "scope": "Aggregate measurements from the frozen public-data evaluation. Underlying records and reports are withheld.",
+  "structured": {
+    "projects": 28270,
+    "distinct_contracts": 287003,
+    "eligible_contracts": 285181,
+    "held_contracts": 1822,
+    "eligible_reported_usd": "134303597682.270000"
+  },
+  "retrieval": {
+    "label_status": "provisional exact anchors",
+    "questions": 12,
+    "hybrid_hits_at_10": 9,
+    "bm25_hits_at_10": 7,
+    "target_recall_at_10": 0.85
+  },
+  "databricks": {
+    "recorded_live_sql_matches": 7,
+    "live_extension_objects": 9,
+    "live_source_checks": 5,
+    "local_zero_violation_checks": 28,
+    "operator_reported_earlier_matches": 101,
+    "operator_reported_earlier_failures": 0
+  },
+  "original_regression": {
+    "python_passes": 68,
+    "subtests_passed": 5,
+    "browser_passes": 7,
+    "scope": "Original frozen releases, isolated local review and Ollama browser run"
+  },
+  "withheld_artifact_sha256": {
+    "warehouse_summary": "ce072571a045f6bd3a4747fd7c2c65d2d572af85fa536326932bc9218cfc32ab",
+    "retrieval_comparison": "dbdedc76531053095b78353221bea9bbe84cd84c8f97e88dadca4bed61bac015",
+    "live_connector_parity": "f9e7433ff314bde8df7c78396f74fb7625649bbc748d32c525b9059c3b8e9877",
+    "live_extension_checks": "dc8ca2ca4ec1e52e5747bdc6fcc9b05260c948b3c62a5865ddb63ff4ab921df8",
+    "local_lakehouse_replay": "d53f4efd991de3ea859461c9880df138968a8b52c132838732421ecb8f8889f1",
+    "model_comparison": "a8adca389033fd7dffc4ccbc6cdabd9441f2d7c99b1165abcf6f2da53849bd6e"
+  }
+}

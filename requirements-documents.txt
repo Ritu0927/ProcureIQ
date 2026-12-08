@@ -1,0 +1,6 @@
+-r requirements.txt
+PyMuPDF==1.26.7
+numpy==2.3.5
+onnxruntime==1.32.0
+tokenizers==0.23.3
+rapidocr==3.10.0

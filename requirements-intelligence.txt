@@ -1,0 +1,2 @@
+-r requirements-copilot.txt
+networkx==3.7

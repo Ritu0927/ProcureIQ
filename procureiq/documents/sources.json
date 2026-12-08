@@ -1,0 +1,102 @@
+{
+  "wds_endpoint": "https://search.worldbank.org/api/v3/wds",
+  "fields": "id,display_title,docna,docty,docdt,disclosure_date,projectid,pdfurl,url,lang,repnb,volnb,guid,txturl",
+  "types": {
+    "Project Appraisal Document": "PAD",
+    "Implementation Status and Results Report": "ISR",
+    "Implementation Completion and Results Report": "ICR",
+    "Implementation Completion Report Review": "ICRR",
+    "Project Performance Assessment Report": "PPAR",
+    "Procurement Plan": "PLAN",
+    "Project Procurement Strategy for Development": "PPSD"
+  },
+  "additional": [
+    {
+      "id": "WB-IPF-REG-2025",
+      "title": "Procurement Regulations for IPF Borrowers, Seventh Edition",
+      "kind": "POLICY",
+      "source": "https://www.worldbank.org/ext/en/what-we-do/project-procurement/framework",
+      "download": "https://thedocs.worldbank.org/en/doc/c84273d1b230aeb2b0b8134de5dc8cd7-0290012025/original/Procurement-Regulations-7th-Edition-Sep-2025.pdf",
+      "edition": "September 2025"
+    },
+    {
+      "id": "WB-PPSD-GUIDE-2025",
+      "title": "PPSD Long Form Detailed User Guidance",
+      "kind": "GUIDANCE",
+      "source": "https://documents.worldbank.org/en/publication/documents-reports/documentdetail/099629208202516861",
+      "download": "https://thedocs.worldbank.org/en/doc/e99aed3c28427649352bb8715183b28b-0290012025/original/PPSD-Procurement-Guidance-Feb-25-WEB.pdf"
+    },
+    {
+      "id": "IEG-RAP-2024",
+      "title": "Results and Performance of the World Bank Group 2024",
+      "kind": "IEG_THEMATIC",
+      "source": "https://ieg.worldbankgroup.org/sites/default/files/Data/Evaluation/files/report-evaluation-RAP_2024.pdf",
+      "download": "https://ieg.worldbankgroup.org/sites/default/files/Data/Evaluation/files/report-evaluation-RAP_2024.pdf"
+    },
+    {
+      "id": "WB-SPD-WORKS-2025-English",
+      "title": "Works Request for Bids, two-envelope with rated criteria (English)",
+      "kind": "SPD",
+      "source": "https://www.worldbank.org/ext/en/what-we-do/project-procurement/framework",
+      "download": "https://thedocs.worldbank.org/en/doc/fde19a98787493be6fc7abbc06508108-0290012025/original/SPD-RFB-Works-with-SEASH-disqualification-2Envelope-Sep-2025.docx",
+      "edition": "September 2025",
+      "language": "English"
+    },
+    {
+      "id": "WB-SPD-WORKS-2025-French",
+      "title": "Works Request for Bids, two-envelope with rated criteria (French)",
+      "kind": "SPD",
+      "source": "https://www.worldbank.org/ext/en/what-we-do/project-procurement/framework",
+      "download": "https://thedocs.worldbank.org/en/doc/2674103149583a1738c18a87c4a3a3bb-0290012025/original/SPD-RFB-WORKS-with-SEASH-disqualification-2Envelope-Sep-2025-FRENCH.docx",
+      "edition": "September 2025",
+      "language": "French"
+    },
+    {
+      "id": "WB-PROCUREMENT-FRAMEWORK",
+      "title": "World Bank Project Procurement Framework",
+      "kind": "FRAMEWORK",
+      "source": "https://www.worldbank.org/ext/en/what-we-do/project-procurement/framework",
+      "download": "https://www.worldbank.org/ext/en/what-we-do/project-procurement/framework",
+      "language": "English"
+    },
+    {
+      "id": "WDS:40071151",
+      "title": "India : Uttar Pradesh Water Sector Restructuring Project Phase 2",
+      "kind": "PPAR",
+      "source": "https://documents.worldbank.org/curated/en/099704111252533371",
+      "download": "https://documents.worldbank.org/curated/en/099704111252533371/pdf/SECBOS-15414447-c705-4d00-b822-103b46207e38.pdf",
+      "language": "English",
+      "publication_date": "2025-11-26T12:00:00Z",
+      "project_ids": [
+        "P122770"
+      ],
+      "scope_note": "Public PPAR access exemplar outside the cohort"
+    },
+    {
+      "id": "WDS:33869957",
+      "title": "Serbia - EUROPE AND CENTRAL ASIA- P129539- Second Serbia Health Project - Procurement Plan",
+      "kind": "PPSD",
+      "source": "https://documents.worldbank.org/curated/en/099520007182230711",
+      "download": "https://documents.worldbank.org/curated/en/099520007182230711/pdf/P12953906178a10f00804602d81cf772fe7.pdf",
+      "language": "English",
+      "publication_date": "2022-07-18T03:00:00Z",
+      "project_ids": [
+        "P129539"
+      ],
+      "scope_note": "Public procurement plan contains full standalone PPSD for P129539; outside cohort."
+    },
+    {
+      "id": "WDS:34463774",
+      "title": "Results and Performance of the World Bank Group 2024 : Managing Results in an Uncertain World",
+      "kind": "IEG_THEMATIC",
+      "source": "https://documents.worldbank.org/curated/en/099841003072529467",
+      "download": "https://documents.worldbank.org/curated/en/099841003072529467/pdf/SECBOS-1faeefad-75ab-4537-8006-e7fc55ee14ed.pdf",
+      "language": "English",
+      "publication_date": "2025-03-07T18:32:02Z",
+      "project_ids": [
+        "P181443"
+      ],
+      "scope_note": "Official WDS mirror after IEG document endpoint returned HTTP 403"
+    }
+  ]
+}

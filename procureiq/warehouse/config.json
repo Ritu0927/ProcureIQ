@@ -1,0 +1,29 @@
+{
+  "link": {
+    "algorithm_version": "lexical-v1",
+    "max_prior_days": 1095,
+    "post_signing_review_days": 90,
+    "max_project_token_frequency": 48,
+    "tokens_per_contract": 3,
+    "candidates_per_contract": 12,
+    "high_threshold": 0.62,
+    "ambiguous_threshold": 0.35,
+    "min_score_margin": 0.1,
+    "weight_reference": 0.3,
+    "weight_exact_title": 0.3,
+    "weight_token": 0.22,
+    "weight_time": 0.1,
+    "weight_category": 0.03,
+    "weight_method": 0.03,
+    "weight_notice_type": 0.02,
+    "review_per_stratum": 20
+  },
+  "quality": {
+    "stale_days": 365,
+    "allocation_tolerance_usd": 0.01,
+    "weight_completeness": 0.35,
+    "weight_consistency": 0.3,
+    "weight_linkage": 0.25,
+    "weight_freshness": 0.1
+  }
+}
