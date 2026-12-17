@@ -1,53 +1,17 @@
 # Publication review
 
-The portfolio copy was prepared separately from the original project. The owner confirmed permission to publish the included source, aggregate results, documentation and synthetic screenshots. This repository carries no open-source license grant.
+The repository is already public. This review records technical checks only. Ownership, redistribution rights and approval for additional publication remain with the owner. No license grant or third-party endorsement is claimed.
 
-## What ships
+## Scope of the review
 
-- Application code, generic warehouse transformations, LangGraph workflows and the optional Databricks adapter and parameterized notebook sources.
-- Schema-only fixture definitions, a fixture generator, fictional source pages, local tests and screenshots captured from the fictional demo.
-- Aggregate evaluation numbers and hashes of the underlying withheld artifacts. The hashes identify the reviewed inputs without distributing them.
-- An empty-by-default environment example and pinned local dependency manifests.
+On 16 December 2026 the remote advertised a single branch at `7f51a74`. The local history contained one commit. The review covered the tracked file list, Git objects including an unreachable local blob, commit metadata, and the five screenshots. The commit used a GitHub no-reply address.
 
-## What stays private
+Pattern checks found no apparent provider credentials, private keys, personal home paths or private workspace hosts. Manual checks identified URL rejection tests and a spreadsheet null marker among the matches. Screenshots show the fictional demo. Pattern checks cannot establish ownership, detect every possible secret, or cover third-party clones and deleted remote content.
 
-- Original Git metadata and filesystem state. The original repository had no refs, commits, remotes or Git objects at review time. There was no committed history to inspect for secrets. The working tree and local Git configuration were reviewed separately.
-- Environment files with local settings, workspace identifiers, credentials, OAuth state, API keys and any review tokens. The original private Databricks environment file was excluded. Its values are absent from the audit report.
-- Original assessment briefs, submission documents and archives, interview notes, private run evidence, spreadsheets, source exports, real document passages, reviewer logs and notebooks generated for a particular workspace.
-- Real snapshots, embeddings, model weights, local review databases, caches, installed dependencies and build output. Fixture databases and optional downloaded E5 weights stay in ignored `data/`. Generated notebook imports go under ignored `databricks/import/`.
+## Distribution boundaries
 
-World Bank dataset terms generally use CC BY 4.0 and include attribution rules and exceptions for third-party material. Document reproduction has separate terms. Public disclosure does not establish the right to redistribute a full document or an index of its text. This release does not ship those materials. The report presents only attributed aggregate measurements from the evaluation. [Dataset terms](https://www.worldbank.org/ext/en/legal/terms-conditions/datasets) · [Document reproduction terms](https://www.worldbank.org/ext/en/legal/terms-conditions/reproduction-and-use)
+- Include the source, generic notebook templates, fictional demo, test suite and aggregate evidence described in [evaluation notes](evaluation.md). Public-source identifiers in tests refer to evaluation cases.
+- Keep local configuration, credentials, review records, source exports, full passages, models, generated databases and private verification files outside Git. The distributed question and reviewed-passage files are empty placeholders.
+- Confirm rights to code, screenshots and aggregate results before approving an update. Review dataset and document terms separately. Check dependency licenses before bundling packages or selecting a license.
 
-The multilingual E5 model card declares MIT. The demo downloads the pinned asset revision from the original publisher only when requested and checks both asset hashes before use. Third-party packages are installed separately under their own terms. Review package obligations, including the terms applicable to PyMuPDF, before choosing any license or bundling a binary distribution. [E5 model card](https://huggingface.co/intfloat/multilingual-e5-small) · [PyMuPDF project](https://pypi.org/project/PyMuPDF/)
-
-Before publishing, confirm that you own or have permission to share the application code, assessment-related aggregate results, documentation and synthetic screenshots, and that no employer, assessment or contractor terms prohibit disclosure. Add an open-source license only after this review, if desired.
-
-## Dependency and secret checks
-
-The staged-candidate file list was inspected without creating a commit. Pattern scans found no credential-shaped provider tokens, private keys, machine-specific home paths or private workspace hosts. Two email-like matches were URLs in negative tests for credential-bearing URLs. No secret values were copied from the original environment.
-
-The portfolio copy upgrades Next.js, Pillow, pytest, LangGraph and its resolved SDK, and pins the pip bootstrap in the installation instructions. The original dependencies are untouched. The final npm production audit and audit of the installed Python demo environment reported no known vulnerabilities. The separate OCR, Spark and experimental dependency environments were not audited as installed environments. The dependency lock and frontend production build were checked on macOS with Python 3.13 and Node 24.
-
-## Suggested GitHub listing
-
-- Name: `ProcureIQ`
-- Description: Local-first procurement intelligence workbench with reconciled DuckDB analytics, evidence-traceable retrieval and a schedule simulation.
-- Topics: `procurement`, `duckdb`, `fastapi`, `nextjs`, `langgraph`, `retrieval-augmented-generation`, `data-engineering`, `entity-resolution`, `monte-carlo`, `databricks`
-
-## Publication commands after explicit approval
-
-From this folder, review the staged files before committing. Use a GitHub no-reply commit address if you prefer a private email address. These commands assume an available repository name and an authenticated GitHub CLI.
-
-```sh
-git status --short
-git add --all
-git diff --cached --stat
-git diff --cached --name-only
-git commit -m "Add ProcureIQ portfolio application"
-gh auth login
-gh repo create ProcureIQ --public --source=. --remote=origin --push \
-  --description "Local-first procurement intelligence workbench with evidence-linked analytics and simulation"
-gh repo edit --add-topic procurement,duckdb,fastapi,nextjs,langgraph,retrieval-augmented-generation,data-engineering,entity-resolution,monte-carlo,databricks
-```
-
-The `gh repo create` command publishes the commit to a public repository. [GitHub CLI reference](https://cli.github.com/manual/gh_repo_create)
+[Dataset terms](https://www.worldbank.org/ext/en/legal/terms-conditions/datasets) · [Document terms](https://www.worldbank.org/ext/en/legal/terms-conditions/reproduction-and-use) · [E5 model card](https://huggingface.co/intfloat/multilingual-e5-small) · [PyMuPDF](https://pypi.org/project/PyMuPDF/)

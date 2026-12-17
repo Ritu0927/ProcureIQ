@@ -1,4 +1,4 @@
-"""ProcureIQ local assessment API."""
+"""ProcureIQ local procurement API."""
 from contextlib import asynccontextmanager, closing
 from datetime import date
 import hmac
@@ -192,7 +192,7 @@ def authorize(token):
 
 
 def storage():
-    # The override exists for isolated test and local assessment application storage.
+    # The override exists for isolated tests and local application storage.
     return Path(os.environ.get("PROCUREIQ_APP_STORAGE",str(ROOT/"data/interventions")))
 
 
