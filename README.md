@@ -1,162 +1,315 @@
 # ProcureIQ
+### Evidence-Grounded AI for Public Procurement Intelligence
 
-**Enterprise procurement intelligence · Agentic AI · Hybrid RAG · Data engineering**
+![Python](https://img.shields.io/badge/Python-3.13-326792) ![FastAPI](https://img.shields.io/badge/API-FastAPI-087F75) ![DuckDB](https://img.shields.io/badge/SQL-DuckDB-414141) ![Next.js](https://img.shields.io/badge/Next.js-TypeScript-23518C) ![Retrieval](https://img.shields.io/badge/Retrieval-BM25%20%2B%20E5-43618B)
 
-A project report says procurement was delayed. Which award does it refer to? What evidence was available when the decision was made?
+A signed contract tells you who won and how much was awarded. A project report may explain why the tender took longer than planned. I built ProcureIQ to connect those records, check explanations against original pages and test how a similar delay could affect a new schedule.
 
-I built ProcureIQ to help reviewers investigate those questions. It connects award analytics, dated document passages and schedule simulation in a local web application. Reviewers can follow a finding back to its source, see which links remain uncertain and test a proposed response.
+![Portfolio Overview with signing dates, eligible value and award distribution](docs/assets/portfolio.png)
 
-[Run locally](#run-locally) · [Architecture](#architecture) · [Evaluation](#historical-evaluation) · [Test evidence](docs/evaluation.md)
+**[Explore the workflows](#04-product-walkthrough) · [Inspect the evidence](#08-evaluation-and-benchmarks) · [Run the synthetic demo](#12-getting-started)**
 
-![ProcureIQ command center with three fictional projects and nine signed contracts](docs/screenshots/command-center.png)
+> **Try it locally.** Build nine fictional contracts and three documents with one command after setup. Ask *“What delayed utility procurement?”* and follow the citation to Harborview's site review. The screenshots and scale figures below use the full public-data snapshot.
 
-ProcureIQ is an independent prototype. The demo uses fictional records and runs without cloud credentials. The separate evaluation used World Bank public data. No affiliation or endorsement is implied.
+## 01. The problem
 
-## Synthetic demo walkthrough
+One contract can have several supplier rows. A revised procurement plan can change an activity's status. A completion report may attribute a delay to approvals, while an earlier appraisal only anticipated that risk. Summing rows, comparing similar titles or asking a model to infer causes can each produce a persuasive error.
 
-1. **Find the project.** Open Procurement Detective and select Harborview Water Renewal (`P900001`). Inspect the chronology and the evidence behind each relationship.
-2. **Check the explanation.** Ask Copilot “What delayed utility procurement?” Open the site review. It reports a delay while the team confirmed utility locations. That observation alone cannot establish which contract was affected.
-3. **Explore a response.** Open the Digital Twin and change a delay assumption. Compare completion distributions and the dependency graph. The scenario is hypothetical and runs independently of the project report.
+## 02. The solution
 
-| Investigate relationships | Inspect an attributed answer |
-| --- | --- |
-| [![Detective evidence and graph](docs/screenshots/detective.png)](docs/screenshots/detective.png) | [![Copilot with optional local Ollama synopsis](docs/screenshots/ollama-copilot.png)](docs/screenshots/ollama-copilot.png) |
+ProcureIQ routes totals to SQL, document questions to page-level retrieval and schedule questions to simulation. A specialist can follow a portfolio signal into a project, inspect the source, compare plan versions and use historical evidence to challenge a proposed package. A recommendation remains subject to review.
 
-<details>
-<summary>Explore the schedule simulator, data quality review and full feature list</summary>
+## 03. Product at a glance
 
-![Digital Twin schedule comparison](docs/screenshots/digital-twin.png)
+| Frozen snapshot | Verified coverage | Counting rule |
+|---|---:|---|
+| Projects | 3,777 | Distinct project IDs with signed contracts |
+| Signed contracts | 348,335 | Distinct combined STEP contract IDs |
+| Eligible award value | $175.57 billion | 346,110 eligible contracts, excluding 2,225 holds |
+| Countries and economies | 139 | Distinct normalized country-level keys |
+| Document artifacts | 158 | Distinct content hashes across 159 catalog entries |
+| Pages | 4,823 | Includes pages without usable text |
 
-![Grouped data quality follow-ups in the synthetic demo](docs/screenshots/quality-followups.png)
+The combined view spans signings from July 1, 2016 through November 23, 2026. The two extracts have different cutoffs, November 26 and December 12, 2026. The November 27 document snapshot maps to just **24 projects**. These counts describe coverage. Award amounts do not measure disbursements or savings. [Reconciliation and queries](docs/data-pipeline.md)
 
-| Module | What it does |
-| --- | --- |
-| Command center | Filters projects and awards by region, sector, category, method and date. Shows eligible amounts with their record scope. |
-| Management attention | Ranks cases for human review using visible, adjustable weights and shows how priorities change when a weight is removed. |
-| Management reports | Produces a scoped briefing with linked evidence and CSV and Markdown exports. |
-| Procurement Copilot | Routes questions to bounded analytics, evidence retrieval and other procurement tools. Can abstain and explain missing inputs. |
-| Procurement Detective | Reconstructs a project or contract chronology and shows graph relationships with their provenance and verification status. |
-| Planning & prevention | Produces an advisory checklist using relevant past evidence and the proposed package context. |
-| Digital Twin | Simulates an explicitly hypothetical dependency network with schedule shocks and mitigation scenarios. |
-| Document intelligence | Searches document metadata and lets reviewers compare two dated passages side by side. |
-| Data quality | Groups overlapping source flags into follow-up requests and exposes the original flags behind a group. |
-| Institutional learning | Records evidence-linked interventions and feedback in a separate, versioned SQLite registry. |
-| System transparency | Explains source scope, runtime mode, retrieval evaluation status and availability of external integrations. |
+## 04. Product walkthrough
 
-</details>
+### A. Portfolio Overview and Management Review
 
-## Architecture
+**Which projects need attention first?** Filter the portfolio above, then inspect the reason each project appears in the queue. The closing-date view orders active projects by the nearest usable closing date. A near deadline alone cannot establish a delay.
 
-The public-data pipeline builds versioned releases. The demo builder writes directly to compatible local schemas, so a first run needs no external data feeds.
+![Review queue ordered by reported closing dates](docs/assets/review-queue.png)
+
+### B. Procurement Copilot
+
+**How much did Kenya award for works?** SQL returned **$2,265,015,791.59** across **883 contracts** in this snapshot. The answer carries its date range and scope so the next question can narrow the selection.
+
+![Copilot answer with Kenya works total, scope and sources](docs/assets/copilot.png)
+
+### C. Project Investigation
+
+**What contributed to procurement delays in Romania?** For P093775 the completion report on page 67 describes procurement challenges and internal approvals. That describes the project. It cannot establish the cause for an individual contract. The capture shows the complementary case, P150496, where dated notices and awards remain visible without a qualifying finding.
+
+![Project timeline and explicit absence of a relevant finding for P150496](docs/assets/investigation.png)
+
+### D. Document Library
+
+**What changed between procurement plans?** Two plans for P169168 report different activity statuses. Review the reference, dates and source pages before accepting the match. A changed field alone cannot explain the reason.
+
+![Earlier and later procurement plans with an activity match warning](docs/assets/documents.png)
+
+### E. Preventive Review
+
+**Which approvals could delay a proposed tender?** A hypothetical wastewater package with permit constraints prompts a check on internal approval lead times. Expand the evidence to judge whether the precedent applies.
+
+![Hypothetical works inputs and the returned preventive check](docs/assets/prevention.png)
+
+### F. Procurement Digital Twin
+
+**What happens if design consultancy slips by ten days?** Edit one schedule, select the activity and specify a recovery. The engine replays all three plans against the same random draws.
+
+![Editable schedule with a ten-day delay and seven-day recovery](docs/assets/schedule.png)
+
+### G. Review History
+
+**What did a reviewer decide?** Inspect the decision alongside its source links. This capture uses an isolated, synthetic review entry. It carries no specialist endorsement.
+
+![Review History showing a synthetic comparison decision](docs/assets/history.png)
+
+## 05. System architecture
 
 ```mermaid
-flowchart LR
-    Sources["Public projects, notices, awards and disclosed documents"]
-    Bronze["Bronze · immutable inputs and source manifests"]
-    Silver["Silver · entity resolution and quality flags"]
-    Gold["Gold · reconciled analytics and graph edges"]
-    Evidence["Document store · dated paragraphs and provenance"]
-    Search["SQLite FTS5 BM25 + multilingual E5 / FAISS"]
-    API["FastAPI · typed local API"]
-    Agent["LangGraph · route → collect → verify → respond"]
-    UI["Next.js · React, Recharts and Cytoscape"]
-    Registry["SQLite · versioned reviewer feedback"]
-    DBX["Optional Databricks SQL analytics adapter"]
-
-    Sources --> Bronze --> Silver --> Gold
-    Sources --> Evidence --> Search
-    UI --> API
-    API --> Agent
-    Agent --> Gold
-    Agent --> Search
-    Agent --> Evidence
-    API --> Registry
-    DBX -. "certified SQL queries" .-> Agent
+flowchart TB
+  subgraph Offline["Offline release preparation"]
+    A[Public award exports] --> B[Normalize and reconcile] --> C[DuckDB and Parquet]
+    D[Public PDFs] --> E[PyMuPDF and selective OCR] --> F[Pages and evidence units]
+    F --> G[SQLite FTS5]
+    F --> H[E5 and FAISS focused index]
+  end
+  subgraph Runtime["Local request processing"]
+    UI[Next.js and React] <--> API[FastAPI]
+    API <--> L[LangGraph Copilot]
+    API <--> P[Portfolio SQL and project records]
+    API <--> S[NetworkX and NumPy simulation]
+    L --> T[Approved SQL tools]
+    L --> R[Hybrid retrieval]
+    L <--> M[Optional Ollama and Qwen]
+    R --> V[Evidence checks]
+    T --> V
+    V --> L
+  end
+  C --> T
+  C --> P
+  G --> R
+  H --> R
+  F --> V
 ```
 
-The local app uses **Next.js and TypeScript** for exploration, **FastAPI and Pydantic** for request validation, and **DuckDB and Parquet** for versioned analytical snapshots. Keeping the API read-only against the evidence stores lets the workbench rerun a query without overwriting evidence. SQLite holds both the lexical index and, in a separate file, human feedback. The Databricks adapter supports selected SQL analytics against a certified release while document retrieval remains local.
+[Request paths and deployment boundaries](docs/architecture.md)
 
-### How the agent checks an answer
+## 06. The intelligence behind ProcureIQ
+
+### 6.1 Structured analytics
+
+DuckDB counts contracts at contract grain and sums eligible reported amounts. Separate allocation records preserve supplier detail. Parameterized filters constrain the cohort. Management Review uses explicit rules such as days to closing so a reviewer can inspect the ranking.
+
+### 6.2 Hybrid retrieval-augmented generation
 
 ```mermaid
-flowchart LR
-    Q[Question and scope] --> R[LangGraph router]
-    R --> T[Allowlisted tools]
-    T --> V{Evidence checks}
-    V -->|Supported| A[Finding with source references]
-    V -->|Insufficient| G[Evidence gap or abstention]
-    A --> H[Human review]
+flowchart TD
+  Q[Question and prior scope] --> F[Project, source type and date eligibility]
+  F --> B[FTS5 BM25]
+  F --> E[Multilingual E5 and FAISS]
+  B --> R[Reciprocal rank fusion]
+  E --> R
+  R --> U[Select distinct source units]
+  U --> M[Optional Qwen synopsis]
+  U --> X[Extractive candidate]
+  M --> V[Check references and source text]
+  X --> V
+  V --> Y[Supported answer or fallback]
+  V --> N[Abstain if evidence is insufficient]
 ```
 
-### Engineering decisions
+The two ranking paths are logical branches executed sequentially. BM25 preserves exact references. E5 can retrieve similar wording within a smaller indexed subset. Each list contributes by one-based rank, avoiding direct comparison of incompatible scores.
 
-- **Preserve source grain before joining.** Ingestion records retrieval time, source URL and file hash. Bronze preserves source positions. Silver normalizes identifiers and records candidate relationships with their evidence. The pipeline measures cardinality and keeps unresolved links separate from verified links. Gold totals use eligible supplier allocations and hold ambiguous amounts out of financial benchmarks.
-- **Separate event time from what was knowable.** Signing, publication, disclosure and recording times serve different purposes. Document retrieval checks recording and available publication dates against the requested cutoff. A missing event remains unknown. Project-level observations do not establish a contract-level cause.
-- **Use several retrieval signals and evaluate the trade-off.** The evaluated path combines SQLite FTS5 BM25 and corrected multilingual E5 query and passage encoding in ONNX Runtime. FAISS ranks the dense candidates, and reciprocal rank fusion merges rankings. Lexical search helps with identifiers and exact wording. Dense retrieval helps with paraphrases. Citation checks still apply to the resulting passages.
-- **Bound what the agent can say.** LangGraph routes to named tools rather than accepting generated SQL. Tools bind filter values and return versioned evidence. The verification stage replays key numerical queries, checks the exact source passage and rejects unsupported responses. An Evidence Passport records the source, version, page or row reference, relevant dates and support scope. Optional generation is constrained to attributed excerpts, with extractive fallback when the provider is unavailable.
-- **Keep decisions and simulations separate from evidence.** The Digital Twin evaluates a dependency graph, a seeded Monte Carlo duration model and user-specified delay shocks. It reports conditional completion times and deadline exceedance probabilities. The intervention registry stores authorizing roles, version history and source anchors. It does not estimate causal effects from feedback.
+$$
+\mathrm{RRF}(d)=\sum_{r\,\mathrm{containing}\,d}\frac{1}{45+\mathrm{rank}_{r}(d)}
+$$
 
-## Historical evaluation
+[Extraction, indexing and citation checks](docs/retrieval-and-rag.md)
 
-These results come from a retained snapshot of World Bank public data. The synthetic demo and screenshots use three fictional projects and nine contracts. The historical warehouse contains **28,270 projects** and **287,003 distinct signed contracts**. Of those contracts, **285,181** contributed **USD 134,303,597,682.27** in reported award allocations. The remaining **1,822** were excluded from the total.
+### 6.3 Agentic orchestration
 
-| Retrieval method | Exact-anchor Recall@5 | Exact-anchor Recall@10 |
-| --- | ---: | ---: |
-| BM25 | 7/12 (58.33%) | 7/12 (58.33%) |
-| BM25 + multilingual E5 with reciprocal rank fusion | 6/12 (50%) | **9/12 (75%)** |
+LangGraph carries the request, proposed intent, selected route and tool results through verification. An optional local Qwen2.5 1.5B Instruct call can propose intent. Typed context carries forward the previous successful scope. A financial question uses controlled SQL. A question about documented causes retrieves passages. Unsupported scopes can require clarification.
 
-**The cutoff changed the result.** Hybrid retrieval found two more anchors at ten results, but one fewer at five. It missed the 85% Recall@10 target. With just 12 provisionally labeled questions, the next step is independent review across a larger query set.
+### 6.4 Preventive intelligence
 
-The local SQL replay passed **28 quality checks**. Archived Databricks results matched **7 query groups**. [Verification methods and limits](docs/evaluation.md) distinguish rerun checks from archived results.
+The checklist searches historical evidence for the stated constraint, checks overlap with the package and asks Qwen for an action and reason tied to a specific source. When generation is unavailable a rule-based action must still match eligible evidence. Weak matches can leave the checklist empty. A precedent from another sector needs human judgment.
 
-## Run locally
+### 6.5 Procurement Digital Twin
 
-> **Local demo only.** Use trusted synthetic inputs and keep both servers on loopback. The pinned environment includes a transitive dependency with [open security advisories](docs/evaluation.md#dependency-review). Avoid shared deployments and untrusted data until a patched version has been tested.
+NetworkX represents activities as nodes and dependencies as directed edges. Each trial waits for all required predecessors. NumPy samples uncertain durations from minimum, most likely and maximum assumptions. The following browser run used 10,000 paired trials and a February 26, 2027 deadline.
 
-From the repository root, use **Python 3.13**, **Node.js 24.13.0** and Python SQLite with FTS5. These commands were tested on macOS. The commands below use ports 8001 and 3001 so the demo can run alongside an existing local ProcureIQ instance.
+| Design consultancy scenario | Median days | Estimated completion | Probability of missing target |
+|---|---:|---|---:|
+| Original | 71.43 | Feb 27 | 53.59% |
+| 10 days late | 81.43 | Mar 9 | 99.12% |
+| Recover 7 days | 74.43 | Mar 2 | 75.85% |
+
+![Actual simulation output with three distributions and affected activities](docs/assets/simulation.png)
+
+Seven days of recovery still leave the median three days behind the original. These are hypothetical outcomes under [editable planning assumptions](docs/simulation.md). No operational improvement was observed or claimed.
+
+## 07. Engineering decisions and trade-offs
+
+| Challenge | Decision | Rationale | Trade-off |
+|---|---|---|---|
+| Financial accuracy | Controlled SQL | Recompute exact totals | Limited query vocabulary |
+| Local analytics | DuckDB | Query releases without a server | Local resource limits |
+| Codes and paraphrases | Hybrid retrieval | Cover literal and semantic matches | Uneven corpus coverage |
+| Incompatible scores | RRF | Combine rank positions | Discards score gaps |
+| Local inference | Qwen via Ollama | Optional local execution | Latency and limited reasoning |
+| Follow-ups | LangGraph | Inspect routing and state | Explicit transitions to maintain |
+| Schedule dependencies | NetworkX | Trace downstream paths | Requires a valid acyclic plan |
+| Uncertain durations | Paired Monte Carlo | Compare equivalent trials | Sensitive to assumptions |
+| Unsupported answers | Citation checks and abstention | Expose evidence gaps | Some useful answers withheld |
+
+[Alternatives considered and specialist questions](docs/design-decisions.md)
+
+## 08. Evaluation and benchmarks
+
+**Retrieval rerun.** Twelve provisional test questions, separate from 18 development questions. A hit requires the labeled evidence anchor within the cutoff.
+
+| Ranker | Recall@5 | Recall@10 |
+|---|---:|---:|
+| BM25 | 7/12 | 7/12 |
+| Multilingual E5 | 5/12 | 5/12 |
+| RRF | 6/12 | 9/12 |
+
+Fusion found two additional anchors at ten but lost one at five versus BM25. Its 75% Recall@10 missed the 85% target. This experiment measures retrieval, not answer correctness.
+
+**Project Investigation.** Recorded manual audit of three projects with documents plus an empty control.
+
+| Check | Result | Review criterion |
+|---|---:|---|
+| Project scope | 30/30 | Retrieved unit belongs to requested project |
+| Raw relevance | 12/30 | Procurement-specific event, action or risk |
+| Selected relevance | 8/8 | Retained sentence addresses procurement |
+| Faithfulness | 8/8 | Wording and meaning preserved |
+| Citation accuracy | 8/8 | Version, page, URL and project match |
+
+**Preventive Review.** Seven synthetic packages against real historical evidence. Four yielded advice. One substantive case was withheld after an unsupported budget claim.
+
+| Check | Result | Review criterion |
+|---|---:|---|
+| Recommendation relevance | 4/4 | Action addresses stated constraint |
+| Citation accuracy | 4/4 | Returned source and page support the check |
+| Close precedent | 3/4 | Comparable context, one broader equipment analogy |
+| Correct abstention | 2/2 | Both weak controls withheld |
+
+These small, internally reviewed samples cannot establish general accuracy. Selected sentences may share a passage. The denominators differ. [Validation results, failures and reproduction](docs/evaluation.md)
+
+**Engineering checks.** The full suite uses retained releases. The clean checkout runs independently.
+
+| Check | Observed result |
+|---|---|
+| Backend and Python regression suite | 138 passed, 5 subtests passed, 9 warnings |
+| Playwright on Chrome | 70 passed, 11 configuration-specific skips, 0 failed |
+| TypeScript and production web build | Both passed |
+| Citation replay | 62 checks, no failures, no independent reviews |
+| Copilot replay | Matched the current-series SQL total and validated 35 document references |
+| Clean synthetic checkout | 70 passed, 68 skipped, 5 subtests passed, 9 warnings, 4 browser tests passed |
+
+## 09. Responsible AI and reliability
+
+A project filter restricts documentary claims to that project. A preventive analogy deliberately looks elsewhere and identifies the historical source. Verification checks source identity and quoted text. It cannot prove causation or guarantee that an action is suitable. Unavailable evidence stays unknown. Procurement specialists retain responsibility for decisions.
+
+## 10. Data engineering
+
+Public World Bank exports pass through source capture, schema normalization and reconciled analytical views. Separate offline Databricks work exercises lakehouse transformations. The local application reads DuckDB releases. PDF extraction follows its own versioned path. [Source attribution, grain and refresh](docs/data-pipeline.md) · [Publication boundaries](docs/publication-review.md)
+
+## 11. Repository structure
+
+```text
+procureiq/
+  api/           FastAPI endpoints, planning and model adapters
+  copilot/       Graph, retrieval, tools and verification
+  documents/     PDF ingestion and embedding assets
+  warehouse/     Structured transformations
+  historical/    Historical release preparation
+  intelligence/  Evidence, review and scheduling
+  experiments/   Retrieval comparisons and Monte Carlo engine
+databricks/      Offline lakehouse templates
+demo/            Fictional schema and fixture builder
+web/
+  app/           Next.js application
+  components/    React workspaces
+  tests/         Playwright scenarios
+tests/           Python regressions
+docs/            Technical guides and browser captures
+```
+
+## 12. Getting started
+
+**Run the synthetic demo.** This uses the same application with fictional records and local extractive retrieval by default. The signed-award snapshot, trained embedding assets and review records are excluded from Git. Tested on macOS with Python 3.13, SQLite FTS5, Node.js 24.13.0 and npm. Keep the application on loopback.
 
 ```sh
+git clone https://github.com/Ritu0927/ProcureIQ.git
+cd ProcureIQ
 python3.13 -m venv .venv
 . .venv/bin/activate
-python -m pip install --upgrade pip==26.3
+python -m pip install --upgrade pip==26.3.1
 python -m pip install -r requirements-demo.txt -c requirements-demo.lock
 npm ci --prefix web
 python -m demo.build
-```
-
-Keep the virtual environment active and start the API.
-
-```sh
+python -m pytest -q
 PROCUREIQ_DEMO=1 python -m uvicorn procureiq.api.main:app --host 127.0.0.1 --port 8001
 ```
 
-In a second terminal at the repository root, build and start the frontend.
+In another terminal from that clone's root run
 
 ```sh
 PROCUREIQ_API_URL=http://127.0.0.1:8001 npm run build --prefix web
 npm run start --prefix web -- --port 3001
 ```
 
-Open [ProcureIQ](http://127.0.0.1:3001) and check [API health](http://127.0.0.1:3001/api/health) for `Synthetic demo`. Try investigating **P900001**, asking **“What delayed utility procurement?”**, or running the prefilled Twin scenario. Review writes require an optional local token. The default synthetic run uses BM25 and extractive responses, with no model downloads, credentials or cloud workspace.
+Open [the demo](http://127.0.0.1:3001) and inspect [API health](http://127.0.0.1:3001/api/health). Try project **P900001**, compare the readiness reports in Document Library, then test a design delay in Planning & Risk. No cloud credentials or model downloads are required for the default synthetic path.
 
-To exercise hybrid retrieval on the fictional documents, fetch the pinned upstream model and tokenizer into the ignored data directory with `python -m procureiq.documents.embedding data/e5`. Move an existing generated `data/demo` directory aside, then run `python -m demo.build --e5-assets data/e5`. The builder verifies the assets and generates new vectors from the fictional passages. [Upstream E5 model card](https://huggingface.co/intfloat/multilingual-e5-small)
+<details>
+<summary>Optional local Qwen, hybrid retrieval and full snapshot setup</summary>
 
-Run `python -m pytest -q` for local tests. Tests requiring the privately retained frozen releases are skipped when those data are absent. See the [verification notes](docs/evaluation.md) for the browser command and current results.
+For the **full snapshot**, follow the [release inventory and preparation sequence](docs/data-pipeline.md#reproduction-boundary). The exact frozen releases and review annotations are unavailable from a clone alone. In a separate checkout with those inputs, leave `PROCUREIQ_DEMO` unset.
 
-## Repository map
+```sh
+python3.13 -m venv .venv
+. .venv/bin/activate
+python -m pip install --upgrade pip==26.3.1
+python -m pip install -r requirements-demo.txt -c requirements-demo.lock
+npm ci --prefix web
+python -m uvicorn procureiq.api.main:app --host 127.0.0.1 --port 8000
+```
 
-| Path | Purpose |
-| --- | --- |
-| `web/app/`, `web/components/` | Workbench navigation, charts, evidence cards, graphs and workflow forms |
-| `procureiq/api/`, `procureiq/copilot/` | Typed endpoints, bounded orchestration, retrieval and source verification |
-| `procureiq/warehouse/`, `procureiq/documents/` | Source schemas, SQL transformations, entity resolution and document indexing |
-| `procureiq/intelligence/`, `procureiq/experiments/` | Graph and schedule analysis, evidence reports, feedback and evaluation utilities |
-| `databricks/` | Generic SQL and notebook sources for the optional analytics integration |
-| `demo/`, `web/public/demo/` | Fixture builder, schema-only definitions and traceable fictional source passages |
-| `tests/`, `web/tests/` | Python and browser regression suites |
+For optional local generation in either setup, start Ollama and run these commands in the API terminal **before** starting Uvicorn. Ollama runs the Qwen model locally. Without generation the API retains SQL, simulation and extractive retrieval.
 
-## Where I would take it next
+```sh
+ollama pull qwen2.5:1.5b-instruct
+export PROCUREIQ_GENERATION=ollama
+export PROCUREIQ_OLLAMA_MODEL=qwen2.5:1.5b-instruct
+```
 
-Build a larger independently adjudicated retrieval set and measure performance by question type, language and disclosure period. Validate contract-level outcome labels before training predictive models. Add stronger access controls before using the feedback registry in a shared environment, and audit retention for source corrections and deleted documents. The local demo is a software walkthrough, and its fictional results are separate from the frozen evaluation.
+To add E5 to a **fresh** synthetic setup, use `python -m procureiq.documents.embedding data/e5` followed by `python -m demo.build --e5-assets data/e5` in place of the default fixture build. This downloads the pinned [multilingual E5 model](https://huggingface.co/intfloat/multilingual-e5-small). Keep an existing demo directory intact by using another checkout.
 
-Review the [data and publication audit](docs/publication-review.md) before redistributing this repository or adding data, publication excerpts or model files.
+For the full snapshot, in another terminal from the same root run `npm run build --prefix web` followed by `npm run start --prefix web`. See [test commands and prerequisites](docs/evaluation.md).
+
+</details>
+
+## 13. Limitations and future work
+
+Only a small subset of projects has documents. Scanned tables lose structure and the semantic index covers a subset of chunks. A small model can miss context, especially across sectors. Schedule ranges are assumptions. Priority future work is independent specialist labeling, a larger cross-sector retrieval test, and calibration against validated activity histories. None is assumed complete.
+
+## 14. Author and disclaimer
+
+**Ritu Patel** · M.S. Data Science, The George Washington University · [GitHub](https://github.com/Ritu0927)
+
+ProcureIQ is an independently developed research and engineering prototype built using publicly available procurement information. It is not an official World Bank product and does not represent the views or endorsement of the World Bank Group.
