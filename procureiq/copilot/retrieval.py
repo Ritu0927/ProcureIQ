@@ -49,14 +49,15 @@ class Retriever:
         if not tokens:
             return []
         kinds = POLICY_KINDS if policy else HISTORICAL_KINDS
+        version = request.workspace.document_version if request.workspace and request.workspace.kind=="document" else None
         with duckdb.connect(str(self.release / "documents.duckdb"), read_only=True) as db:
             rows = dicts(db, """SELECT ch.id,ch.unit_ids,ch.version_id,ch.section_id
                 FROM chunks ch JOIN catalog c USING(version_id)
-                WHERE c.kind IN (SELECT unnest(?))
+                WHERE ((? IS NULL AND c.kind IN (SELECT unnest(?))) OR c.version_id=?)
                 AND (? IS NULL OR list_contains(c.project_ids,?))
                 AND try_cast(c.retrieved_at AS TIMESTAMPTZ)<=?
                 AND (c.publication_date IS NULL OR try_cast(c.publication_date AS TIMESTAMPTZ)<=?)
-                ORDER BY ch.id""", [list(kinds), None if policy else request.project_id,
+                ORDER BY ch.id""", [version,list(kinds),version,None if policy else request.project_id,
                 None if policy else request.project_id, request.as_of, request.as_of])
             by_id = {r["id"]: r for r in rows}
             if not rows:

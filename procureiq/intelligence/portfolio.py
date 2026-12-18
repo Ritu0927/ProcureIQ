@@ -6,6 +6,8 @@ from procureiq.copilot.evidence import dataset, structured_finding
 from procureiq.documents.workbench import dicts, reviewed
 from procureiq.intelligence.evidence import cited
 from procureiq.intelligence.followups import groups
+from procureiq.geography import predicate
+from procureiq.sectors import predicate as sector_predicate
 
 
 def weighted(features, weights):
@@ -13,6 +15,17 @@ def weighted(features, weights):
     if not terms:
         return None
     return round(sum(score*weight for score,weight in terms)/sum(weight for _,weight in terms),4)
+
+
+def review_breakdown(features, weights):
+    """Explain the existing weighted score in points before final rounding."""
+    total_weight = sum(weights[key] for key, value in features.items() if value is not None and weights[key] > 0)
+    return {
+        key: {"value": value, "weight": weights[key],
+              "contribution": value * weights[key] / total_weight
+              if total_weight and value is not None and weights[key] > 0 else None}
+        for key, value in features.items()
+    }
 
 
 def attention(tools, request):
@@ -23,14 +36,17 @@ def attention(tools, request):
         # Cohort counts and allocations are already reconciled to one row per project.
         if not tools.snapshot_available(db,request):
             return []
-        rows=dicts(db,"""SELECT p.project_id,p.project_name,p.status,p.reported_closing_date,p.source_row,
+        geographic_filter, geographic_parameters = predicate("p.country_key", request.country_key)
+        sector_filter, sector_params = sector_predicate(db, "p.project_id", request.sector, request.subsector)
+        rows=dicts(db,f"""SELECT p.project_id,p.project_name,p.status,p.reported_closing_date,p.source_row,
                          p.record_update_date,g.eligible_reported_amount_usd,q.completeness,
                          q.overall_information_reliability
                   FROM silver.projects p JOIN gold.project_procurement_profiles g USING(project_id)
                   JOIN quality.information_reliability q ON q.entity_type='project' AND q.entity_id=p.project_id
                   WHERE p.known_at<=? AND (? IS NULL OR p.region=lower(?))
+                    AND {geographic_filter} AND {sector_filter}
                     AND ((? IS NULL AND lower(p.status)='active') OR p.project_id=?)
-                  ORDER BY p.project_id""",[request.as_of,request.region,request.region,request.project_id,request.project_id])
+                  ORDER BY p.project_id""",[request.as_of,request.region,request.region,*geographic_parameters,*sector_params,request.project_id,request.project_id])
     nonnull=np.sort(np.asarray([float(r["eligible_reported_amount_usd"]) for r in rows if r["eligible_reported_amount_usd"] is not None]))
     weights=request.weights.model_dump()
     award_source=dataset(tools.warehouse,"awards",request.as_of)
@@ -39,6 +55,7 @@ def attention(tools, request):
         for r in reviewed(docs,request.as_of.isoformat()):
             if r["role"]=="retrospective":
                 checked.setdefault(r["project_id"],r)
+        concern_count=sum(row["project_id"] in checked for row in rows)
         for row in rows:
             amount=row["eligible_reported_amount_usd"]
             days=(row["reported_closing_date"]-request.as_of.date()).days if row["reported_closing_date"] else None
@@ -47,10 +64,13 @@ def attention(tools, request):
             features={"exposure":float(np.searchsorted(nonnull,float(amount),side="right")/len(nonnull)) if amount is not None else None,
                       "closing":closing,"concern":1.0 if row["project_id"] in checked else None}
             row.update({"review_score":weighted(features,weights),"exposure_percentile":features["exposure"],
+                        "review_factors":review_breakdown(features,weights),
+                        "closing_date_follow_up":days is not None and days < 0 and row["status"].lower()=="active",
                         "intervention_urgency":closing,"documented_historical_concern":features["concern"],
                         "information_reliability":row["overall_information_reliability"],
                         "sensitivity_without_exposure":weighted(features,{**weights,"exposure":0}),
                         "weights":weights,"cohort_size":len(rows),"nonmissing_exposure_count":len(nonnull),
+                        "cohort_documented_concern_count":concern_count,
                         "missing_scoring_inputs":[key for key,val in features.items() if val is None],
                         "record_age_days":(request.as_of.date()-row["record_update_date"]).days if row["record_update_date"] else None,
                         "follow_up":"Confirm the latest closing date, planned milestones, and unresolved procurement items with the responsible project team.",
@@ -93,5 +113,18 @@ def missing(tools, request):
             if line:
                 result.append(line)
         gaps=dicts(db,"SELECT * FROM quality.risk_input_availability ORDER BY input")
+    if getattr(tools, "historical", None) and request.contract_id and request.contract_id.startswith("DS04691:"):
+        from procureiq.api.quality_review import ReviewFilters, review
+
+        filters = ReviewFilters(award_series="historical_step", record=request.contract_id,
+                                project_id=request.project_id, limit=request.limit)
+        for item in review(tools, filters, cutoff=request.as_of)["items"]:
+            evidence = item["evidence"][0]
+            line = structured_finding("Historical STEP information follow-up.",
+                f"{item['entity_id']}; source row {evidence['source_row']}",
+                {"issues": item["issues"], "follow_up": " ".join(item["actions"]),
+                 "source_row": evidence["source_row"]}, evidence, item["project_id"], item["entity_id"])
+            if line:
+                result.append(line)
     return result,[f"{g['input']}: unavailable publicly in this release. {g['follow_up']} "
                    "Authorized internal access may be required if the record was not publicly disclosed." for g in gaps]

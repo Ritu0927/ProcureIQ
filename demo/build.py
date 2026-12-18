@@ -43,6 +43,8 @@ def write_json(path, value):
 
 
 def seed_warehouse(db):
+    # Equal weights are illustrative fixture settings.
+    db.execute("INSERT INTO audit.quality_config VALUES (365, 0.01, 0.25, 0.25, 0.25, 0.25)")
     for source in ("projects", "awards", "notices"):
         page = ROOT / "web/public/demo/records.md"
         insert(db, "bronze.sources", source_id=source, dataset=source, retrieval_at=KNOWN,
@@ -53,7 +55,7 @@ def seed_warehouse(db):
                country_key=country, country_raw="Fictional region", status="active",
                reported_closing_date="2027-12-31", record_update_date="2024-07-31",
                known_at=KNOWN, source_id="projects", source_row=index)
-        insert(db, "silver.project_sectors", project_id=project, sector=sector, source_id="projects")
+        insert(db, "silver.project_sectors", project_id=project, sector=sector, major_sector_raw=sector, sector_raw=sector, source_id="projects")
         signing_year = 2021 + index
         for j, amount in enumerate((450000, 720000, 960000), 1):
             contract = f"DS00005:{900000 + index * 10 + j}"

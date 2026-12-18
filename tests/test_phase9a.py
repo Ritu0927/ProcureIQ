@@ -30,6 +30,9 @@ def test_unavailable_warehouse_does_not_claim_readiness(monkeypatch, tmp_path):
     manifest = tmp_path / "data/databricks/procureiq_6b/release-manifest.json"
     manifest.parent.mkdir(parents=True)
     manifest.write_text(json.dumps({"release_id":"synthetic","warehouse_release":"synthetic"}))
+    parity = tmp_path / "synthetic-parity.json"
+    parity.write_text(json.dumps({"release": "synthetic-history"}))
+    monkeypatch.setattr("procureiq.copilot.lakehouse.PARITY", parity)
     backend=DatabricksAnalytics(tmp_path)
     assert "unverified" in backend.status
     def reject(**kwargs):

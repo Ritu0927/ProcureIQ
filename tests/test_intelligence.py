@@ -122,7 +122,7 @@ class PublicIntelligenceTests(unittest.TestCase):
         self.assertTrue(all(x.evidence.page and x.evidence.source_url for x in advisory))
 
     def test_management_preserves_financial_holdout(self):
-        result=self.ask(question="Management briefing",project_id="P170178",group_by="year")
+        result=self.ask(question="Management briefing",project_id="P170178",group_by="year",award_series="current_step")
         item=next(x.values for x in result.verified_numerical_findings if x.values["cohort"]=="2024")
         self.assertEqual(item["signed_contract_count"],256)
         self.assertEqual(item["eligible_amount_count"],255)

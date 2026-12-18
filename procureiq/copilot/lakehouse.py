@@ -4,6 +4,8 @@ import json
 import os
 import re
 
+from procureiq.award_scope import NAMESPACE, PARITY
+
 
 class DatabricksAnalytics:
     def __init__(self, root):
@@ -17,6 +19,8 @@ class DatabricksAnalytics:
         if any(re.fullmatch(r"[A-Za-z_][A-Za-z0-9_]*",x) is None for x in [catalog,*self.names.values()]):
             raise ValueError("Invalid Databricks catalog or schema identifier")
         self.names = {k:f"`{catalog}`.`{v}`" for k,v in self.names.items()}
+        self.history = f"`{catalog}`.`{NAMESPACE}`"
+        self.historical_release = json.loads(PARITY.read_text())["release"]
         self.host, self.path = (os.environ[key] for key in required[:2])
         manifest_path = root / "data/databricks/procureiq_6b/release-manifest.json"
         manifest = json.loads(manifest_path.read_text())
@@ -36,23 +40,30 @@ class DatabricksAnalytics:
                     recorded = cursor.fetchall()
                     if [row[0] for row in recorded] != [self.release]:
                         raise RuntimeError("Databricks Gold did not certify the same public upload release")
-                    yield self.Cursor(cursor,self.names)
+                    cursor.execute(f"SHOW TBLPROPERTIES {self.history}.bronze_awards")
+                    if [row[1] for row in cursor.fetchall() if row[0] == 'procureiq.release'] != [self.historical_release]:
+                        raise RuntimeError("Databricks historical namespace does not match the validated H2 release")
+                    yield self.Cursor(cursor,self.names,self.history)
             self.status = "Databricks SQL verified · local evidence"
         except Exception:
             self.status = "Databricks SQL failed · local evidence remains available"
             raise
 
     class Cursor:
-        def __init__(self, cursor, schemas):
-            self.cursor, self.schemas = cursor,schemas
+        def __init__(self, cursor, schemas, history=None):
+            self.cursor, self.schemas, self.history = cursor,schemas,history
 
         def execute(self, query, params):
             # Queries are constructed by ProcurementTools from fixed templates with bound values.
             if not query.lstrip().upper().startswith("SELECT") or ";" in query:
                 raise ValueError("Databricks analytics permits a single SELECT")
-            query = re.sub(r"\b(bronze|silver|gold)\.",lambda m:self.schemas[m[1]]+".",query)
+            query = re.sub(r"\b(history\.)?(bronze|silver|gold)\.", lambda m:
+                           self.history + "." + m[2] + "_" if m[1] else self.schemas[m[2]] + ".", query)
+            query = query.replace('"Review type"', '`Review type`').replace('"WB Contract Number"', '`WB Contract Number`')
             query = query.replace("signing_year::VARCHAR","CAST(signing_year AS STRING)")
             query = query.replace("year(publication_month)::VARCHAR","CAST(year(publication_month) AS STRING)")
             query = query.replace("?::DATE","CAST(? AS DATE)")
+            query = query.replace(" AS VARCHAR)", " AS STRING)")
+            query = query.replace("quantile_cont(", "percentile(")
             self.cursor.execute(query,params)
             return self.cursor

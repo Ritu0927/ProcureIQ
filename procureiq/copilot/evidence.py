@@ -9,7 +9,7 @@ import duckdb
 
 from procureiq.copilot.schema import Finding, Passport
 from procureiq.documents.ingest import PUBLIC_HOSTS
-from procureiq.documents.workbench import dicts
+from procureiq.documents.workbench import cited_excerpt, dicts
 
 HOSTS = PUBLIC_HOSTS | {"financesonefiles.worldbank.org","financesone.worldbank.org",
                         "projects.worldbank.org","datacatalog.worldbank.org"}
@@ -68,7 +68,7 @@ def document_finding(row, project=None, *, heading=None, assertion_status="sourc
     url=source_url(row["download_url"],row["page"])
     if url is None:
         return None
-    excerpt=row["text"].strip()[:1100]
+    excerpt=cited_excerpt(row["text"])
     if excerpt not in row["text"]:
         return None
     return finding(heading or f"Extract from {row['kind']}: {row['title']}", "document", row["id"],

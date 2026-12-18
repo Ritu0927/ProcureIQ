@@ -35,7 +35,7 @@ def run(root):
         "market_context":"specialized works contractors",
     }
     cases = {
-        "portfolio": dict(question="Show eligible current portfolio financial exposure.",intent="analytics"),
+        "portfolio": dict(question="Show eligible current portfolio financial exposure.",intent="analytics",award_series="current_step"),
         "regional_notice_trends": dict(question="Count notice trends in Europe and Central Asia.",region="europe and central asia",
                                        metric="notices",group_by="year"),
         "detective": dict(question="Investigate procurement bottlenecks and contradictory implementation reports.",project_id="P133703"),
@@ -43,7 +43,7 @@ def run(root):
         "policy": dict(question="Find procurement regulations on competitive procurement methods."),
         "planning_evidence": dict(question="Find lessons on technical design and procurement planning."),
         "missing_information": dict(question="Find missing contract information requiring follow-up."),
-        "benchmarks": dict(question="Show works award benchmarks in 2024.",category="works",year=2024),
+        "benchmarks": dict(question="Show works award benchmarks in 2024.",category="works",year=2024,award_series="current_step"),
         "peer_comparisons": dict(question="Find historical comparables for this project.",project_id="P170178"),
         "prevention": dict(question="Prepare a preventive checklist for these proposed works.",package=package),
         "twin": dict(question="Simulate two milestone schedules.",simulation=twin),
@@ -88,8 +88,9 @@ def run(root):
             responses[name]={"request":request.model_dump(mode="json"),"response":response.model_dump(mode="json")}
         direct = wb.execute("""SELECT CAST(sum(eligible_reported_amount_usd) AS VARCHAR)
                               FROM gold.current_contracts WHERE known_at<=? AND signing_date<=?::DATE""",[CUTOFF,CUTOFF]).fetchone()[0]
-        actual=responses["portfolio"]["response"]["verified_numerical_findings"][0]["values"]["eligible_reported_amount_usd"]
-        if actual!=direct:
+        findings = responses["portfolio"]["response"]["verified_numerical_findings"]
+        actual = findings[0]["values"].get("eligible_reported_amount_usd") if findings else None
+        if actual is None or actual != direct:
             failures.append(["portfolio","USD","independent aggregate"])
     anchors=json.loads((output/"retrieval-smoke-anchors.json").read_text())
     retrieval={}

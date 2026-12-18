@@ -44,6 +44,8 @@ def test_evidence_retrieval_graph_and_compared_passages(client):
     answer = client.post("/api/workflow/investigations", json={"question": "Investigate project P900001"}).json()["answer"]
     assert any(item["evidence"]["evidence_type"] == "graph" for item in answer["supporting_evidence"])
     assert len(client.get("/api/comparisons?project=P900001").json()["items"]) == 2
+    pair = client.get("/api/comparisons?project=P900001&include_display=true").json()
+    assert len(pair["items"]) == 2 and pair["display"]
 
 
 def test_review_gate_quality_simulation_and_export(client):

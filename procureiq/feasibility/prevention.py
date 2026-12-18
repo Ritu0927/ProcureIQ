@@ -8,7 +8,8 @@ import re
 import duckdb
 
 from procureiq.documents.ingest import write_json
-from procureiq.documents.workbench import dicts, reviewed
+from procureiq.documents.workbench import cited_excerpt, dicts, reviewed
+from procureiq.geography import INPUTS
 
 CHECKS={
  "capacity":"Confirm who owns bid evaluation and whether the team has adequate procurement capacity.",
@@ -22,6 +23,31 @@ CHECKS={
  "planning_problem":"Cross-check the plan against approval lead times and readiness dependencies.",
  "anticipated_risk":"Record the risk assumption and identify evidence that could invalidate it.",
 }
+
+
+CHECK_PURPOSES = {
+    "capacity": "An evaluation team with clear responsibilities can identify staffing gaps before bids arrive.",
+    "market_constraint": "Market evidence helps test whether packaging and qualifications are practical for potential bidders.",
+    "implementation_bottleneck": "Clear approval owners and review dates make unresolved dependencies visible before they hold up the package.",
+    "reported_delay_cause": "A reported delay in another project helps identify which local approvals and responsibilities are worth checking.",
+    "mitigation": "An owner and monitoring trigger make it possible to tell whether the proposed action is being used.",
+    "lesson": "A historical lesson transfers only if the conditions that made it relevant also apply to this package.",
+    "specification_readiness": "Early design and specification sign-off helps identify unresolved technical requirements before tender.",
+    "contract_management": "Agreed supervision and escalation arrangements help the team respond to delivery issues.",
+    "planning_problem": "Checking readiness and approval lead times makes the planned tender dates easier to assess.",
+    "anticipated_risk": "Evidence against an assumption helps the team decide whether the risk needs action.",
+}
+
+
+# Frozen observations also tag equipment specifications as "capacity".
+# Staffing advice needs evidence about people or institutional capability.
+STAFF_CAPACITY = re.compile(
+    r"\b(?:staffing|qualified personnel|procurement (?:staff|expertise|specialists?)|"
+    r"(?:institutional|organizational|administrative|procurement|technical staff|human resource) capacity|"
+    r"capacity (?:to (?:conduct|manage|implement|carry out|handle) procurement|"
+    r"of (?:the )?(?:procurement team|implementing agenc(?:y|ies)|staff)))\b",
+    re.I,
+)
 
 
 def terms(text):
@@ -52,7 +78,10 @@ def checklist(store, baseline, package):
         for row in rows:
             if row["category"] not in CHECKS or not row["page"]:
                 continue
-            text=terms(row["passage"])
+            excerpt = cited_excerpt(row["passage"])
+            if row["category"] == "capacity" and not STAFF_CAPACITY.search(" ".join(excerpt.split())):
+                continue
+            text=terms(excerpt)
             signals={"description_overlap":len(terms(package["description"])&text)/max(1,len(terms(package["description"]))),
                      "stage_match":package["stage"]==row["procurement_stage"],
                      "sector_match":any(terms(package["sector"])&terms(x) for x in portfolio[row["project_id"]]),
@@ -72,7 +101,13 @@ def checklist(store, baseline, package):
             if row["category"] in used:
                 continue
             used.add(row["category"])
-            picked.append({"check":CHECKS[row["category"]],"classification":"historical advisory",
+            source_country=row["country"]
+            package_country=INPUTS.get((package.get("country") or "").strip().casefold())
+            source_geography=INPUTS.get((source_country or "").strip().casefold())
+            countries=all((key or "").startswith("country:") for key in (source_geography,package_country))
+            country_match=source_geography==package_country if countries else None
+            picked.append({"check":CHECKS[row["category"]],"why":CHECK_PURPOSES[row["category"]],
+                           "source_country":source_country,"country_match":country_match,"classification":"historical advisory",
                            "evidence_scope":row["evidence_scope"],"reporting_purpose":row["reporting_purpose"],
                            "source_status":"source-passage checked" if signals["source_checked"] else "unreviewed candidate",
                            "comparison_signals":signals,"heuristic_score":score,

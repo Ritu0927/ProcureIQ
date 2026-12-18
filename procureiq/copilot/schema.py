@@ -4,6 +4,8 @@ from typing import Annotated, Literal
 
 from pydantic import AwareDatetime, BaseModel, ConfigDict, Field, StringConstraints
 
+from procureiq.award_scope import AwardSeries
+
 ProjectID = Annotated[str, StringConstraints(pattern=r"^P[0-9]{6}$")]
 Text = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=240)]
 Intent = Literal["auto", "analytics", "knowledge", "policy", "quality", "detective", "prevention", "twin", "benchmark", "briefing", "attention", "consistency", "missing", "policy_history", "impact", "preventive_review", "management"]
@@ -65,23 +67,88 @@ class AttentionWeights(StrictModel):
     concern: float = Field(default=1, ge=0, le=10)
 
 
+ReviewObjective = Literal["closing_soon","high_award_value","confirm_closing_date","combined"]
+ClosingWindow = Literal["next_30","days_31_60","days_61_90","days_91_180","all_upcoming"]
+QualityIssue = Literal["financial","notice_dates","outdated","missing"]
+AnchorID = Annotated[str, StringConstraints(pattern=r"^[0-9a-f]{64}$")]
+
+
+class ReviewContext(StrictModel):
+    kind: Literal["review"]
+    objective: ReviewObjective
+    horizon: Literal[30,60,90,180] = 180
+    closing_window: ClosingWindow | None = None
+
+
+class QualityContext(StrictModel):
+    kind: Literal["quality"]
+    issue: QualityIssue | None = None
+    record: Annotated[str, StringConstraints(strip_whitespace=True,min_length=1,max_length=100)] | None = None
+
+
+class DocumentContext(StrictModel):
+    kind: Literal["document"]
+    document_version: Annotated[str, StringConstraints(min_length=66,max_length=180,pattern=r"^[A-Za-z0-9:_-]+@[0-9a-f]{64}$")]
+    passage: AnchorID | None = None
+    page: int | None = Field(default=None,ge=1)
+
+
+class ComparisonContext(StrictModel):
+    kind: Literal["comparison"]
+    pair_id: AnchorID
+
+
+class WorkspaceMarker(StrictModel):
+    kind: Literal["project","package","simulation","history"]
+
+
+WorkspaceContext = ReviewContext | QualityContext | DocumentContext | ComparisonContext | WorkspaceMarker
+
+
+class PriorScope(StrictModel):
+    measure: Literal["contracts","award_value","median","notices","suppliers","projects_with_awards","projects_approved"]
+    project_id: ProjectID | None = None
+    award_series: AwardSeries | None = None
+    region: Text | None = None
+    country_key: Text | None = None
+    sector: Text | None = None
+    subsector: Text | None = None
+    category: Text | None = None
+    method: Text | None = None
+    review_type: Literal["Prior","Post","Unknown"] | None = None
+    year: int | None = Field(default=None,ge=2000,le=2100)
+    fiscal_year: int | None = Field(default=None,ge=2000,le=2100)
+    start: date | None = None
+    end: date | None = None
+
+
 class Request(StrictModel):
     question: str = Field(min_length=1, max_length=2000)
     intent: Intent = "auto"
     project_id: ProjectID | None = None
-    contract_id: Annotated[str, StringConstraints(pattern=r"^DS00005:[0-9]+$")] | None = None
+    contract_id: Annotated[str, StringConstraints(pattern=r"^(?:DS00005|DS04691|DS01004):[0-9]+$")] | None = None
+    award_series: AwardSeries = "all_step"
+    start: date | None = None
+    end: date | None = None
+    review_type: Literal["Prior", "Post", "Unknown"] | None = None
     weights: AttentionWeights = Field(default_factory=AttentionWeights)
     as_of: AwareDatetime = Field(default_factory=lambda: datetime.now(timezone.utc))
     region: Text | None = None
     category: Text | None = None
     method: Text | None = None
     country_key: Text | None = None
-    group_by: Literal["total","year","region","country","category","method"] = "total"
-    metric: Literal["awards","supplier_concentration","notices"] = "awards"
+    sector: Text | None = None
+    subsector: Text | None = None
+    group_by: Literal["total","year","region","country","category","method","review_type","fiscal_year"] = "total"
+    metric: Literal["awards","supplier_concentration","notices","suppliers","projects_with_awards"] = "awards"
+    fiscal_year: int | None = Field(default=None, ge=2000, le=2100)
     year: int | None = Field(default=None, ge=2000, le=2100)
     limit: int = Field(default=4, ge=1, le=10)
     package: Package | None = None
     simulation: Simulation | None = None
+    workspace: WorkspaceContext | None = None
+    prior_scope: PriorScope | None = None
+    follow_up: bool = False
 
 
 class Passport(StrictModel):
@@ -131,3 +198,7 @@ class Response(StrictModel):
     tools_called: list[str]
     provider_status: str
     validation: dict[str,int]
+    effective_scope: dict | None = None
+    answer_measure: str | None = None
+    workspace_result: dict | None = None
+    intent_interpretation: dict | None = None

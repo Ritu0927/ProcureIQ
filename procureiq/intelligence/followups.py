@@ -60,9 +60,9 @@ def summary(db, rule=None):
     return totals
 
 
-def groups(db, *, rule=None, cutoff=None, project=None, contract=None, limit=20):
+def groups(db, *, rule=None, cutoff=None, project=None, contract=None, limit=20, offset=0):
     rows=dicts(db,_CTE+f""" SELECT *,{_PRIORITY} priority FROM grouped
-        ORDER BY priority,flag_count DESC,entity_type,entity_key,gap LIMIT ?""",params(rule,cutoff,project,contract)+[limit])
+        ORDER BY priority,flag_count DESC,entity_type,entity_key,gap LIMIT ? OFFSET ?""",params(rule,cutoff,project,contract)+[limit,offset])
     for row in rows:
         _,capability,action,_=TAXONOMY.get(row["gap"],(3,"Source interpretability","Review source flags.",()))
         row.update(affected_capability=capability,follow_up=action)

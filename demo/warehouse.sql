@@ -553,4 +553,4 @@ CREATE TABLE "silver"."temporal_metadata" (
   "source_row" BIGINT
 );
 
-CREATE TABLE silver.project_sectors (project_id VARCHAR, sector VARCHAR, source_id VARCHAR);
+CREATE TABLE silver.project_sectors (project_id VARCHAR, sector VARCHAR, source_id VARCHAR, major_sector_raw VARCHAR, sector_raw VARCHAR);

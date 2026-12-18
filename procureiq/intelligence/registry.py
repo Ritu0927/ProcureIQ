@@ -11,19 +11,21 @@ from uuid import uuid4
 from pydantic import Field, model_validator
 
 from procureiq.copilot.evidence import source_url
-from procureiq.copilot.schema import Passport, ProjectID, StrictModel, Text
+from procureiq.copilot.schema import Package, Passport, ProjectID, StrictModel, Text
 
 
 class Intervention(StrictModel):
     project_id: ProjectID
     package_reference: Text | None = None
+    subject_reference: Text | None = None
+    package_context: Package | None = None
     issue: Text
     proposed_action: Text
-    responsible_role: Text
-    reviewer_role: Text
+    responsible_role: Text | None = None
+    reviewer_role: Text | None = None
     review_status: Literal["submitted","specialist reviewed","returned for clarification"] = "submitted"
     event_date: date
-    feedback: Literal["recommendation useful","recommendation not applicable","evidence insufficient",
+    feedback: Literal["recommendation useful","recommendation partially useful","recommendation not applicable","evidence insufficient",
         "evidence incorrect","intervention adopted","intervention declined","outcome pending","outcome observed"]
     action_taken: Text | None = None
     observed_outcome: Text | None = None
@@ -33,6 +35,10 @@ class Intervention(StrictModel):
 
     @model_validator(mode="after")
     def check_outcome(self):
+        if self.feedback in {"intervention adopted","intervention declined","outcome pending","outcome observed"} and not (
+            self.responsible_role and self.reviewer_role
+        ):
+            raise ValueError("Intervention records require responsible and reviewer roles")
         if self.event_date>datetime.now(timezone.utc).date():
             raise ValueError("Intervention events must already have occurred")
         if self.feedback=="outcome observed" and not (self.observed_outcome and self.action_taken):

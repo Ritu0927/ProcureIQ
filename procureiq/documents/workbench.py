@@ -15,7 +15,14 @@ from procureiq.documents.embedding import Encoder
 from procureiq.documents.ingest import write_json
 from procureiq.documents.parse import normalized
 
+
+def cited_excerpt(text):
+    """Return the verbatim passage visible in an evidence card."""
+    return text.strip()[:1100]
+
+
 CURATED = Path(__file__).with_name("reviewed-passages.json")
+LOCAL_REVIEWS = Path(__file__).resolve().parents[2] / "data/reviewed/reviewed-passages.json"
 QUESTION_SET = Path(__file__).with_name("questions.json")
 VALID_PURPOSES = {
     "planning":("PAD","PPSD","PLAN","ISR","ICR","ICRR"),
@@ -38,7 +45,7 @@ def instant(value):
 
 
 def reviewed(db, cutoff=None):
-    source = json.loads(CURATED.read_text())
+    source = json.loads((LOCAL_REVIEWS if LOCAL_REVIEWS.is_file() else CURATED).read_text())
     matches = []
     for row in source:
         found = dicts(db,"""SELECT c.version_id,c.download_url,o.source_kind,o.id AS observation_id,

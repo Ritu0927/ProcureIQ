@@ -1,0 +1,1153 @@
+{
+  "version": "wb-sector-curated-v2",
+  "projects_metadata": "https://datacatalog.worldbank.org/search/dataset/0037800/world-bank-projects-operations",
+  "taxonomy_source": "https://pubdocs.worldbank.org/en/538321490128452070/Sector-Taxonomy-and-definitions.pdf",
+  "taxonomy_sha256": "e8c799849d954fa3d3c1da97d2c314ffd7b66da2cec7a045297b7bff538cfb73",
+  "crosswalk_source": "https://thedocs.worldbank.org/en/doc/851671563291303937-0290022018/render/SectorandThemeremapv2crosswalk.pdf",
+  "crosswalk_sha256": "2309e5f2b0fcef0abb24ea4d890d4c2d27949ac49e98a334437e4f44283a872f",
+  "fy25_source": "https://documents1.worldbank.org/curated/en/099011526165014484/pdf/BOSIB-cbb50a9d-e6cc-4670-a123-87e0ffc8a284.pdf#page=20",
+  "sectors": {
+    "AX": "Agriculture, Fishing and Forestry",
+    "EX": "Education",
+    "LX": "Energy and Extractives",
+    "FX": "Financial Sector",
+    "HX": "Health",
+    "SX": "Social Protection",
+    "YX": "Industry, Trade and Services",
+    "CX": "Information and Communications Technologies",
+    "BX": "Public Administration",
+    "TX": "Transportation",
+    "WX": "Water, Sanitation and Waste Management"
+  },
+  "subsectors": {
+    "AH": [
+      "AX",
+      "Crops"
+    ],
+    "AL": [
+      "AX",
+      "Livestock"
+    ],
+    "AI": [
+      "AX",
+      "Irrigation and Drainage"
+    ],
+    "AB": [
+      "AX",
+      "Agricultural Extension, Research, and Other Support Activities"
+    ],
+    "AT": [
+      "AX",
+      "Forestry"
+    ],
+    "AF": [
+      "AX",
+      "Fisheries"
+    ],
+    "AK": [
+      "AX",
+      "Public Administration - Agriculture, Fishing & Forestry"
+    ],
+    "AZ": [
+      "AX",
+      "Other Agriculture, Fishing and Forestry"
+    ],
+    "EC": [
+      "EX",
+      "Early Childhood Education"
+    ],
+    "EP": [
+      "EX",
+      "Primary Education"
+    ],
+    "ES": [
+      "EX",
+      "Secondary Education"
+    ],
+    "ET": [
+      "EX",
+      "Tertiary Education"
+    ],
+    "EW": [
+      "EX",
+      "Workforce Development and Vocational Education"
+    ],
+    "EL": [
+      "EX",
+      "Adult Basic and Continuing Education"
+    ],
+    "EF": [
+      "EX",
+      "Public Administration - Education"
+    ],
+    "EZ": [
+      "EX",
+      "Other Education"
+    ],
+    "LM": [
+      "LX",
+      "Mining"
+    ],
+    "LC": [
+      "LX",
+      "Oil and Gas"
+    ],
+    "LH": [
+      "LX",
+      "Renewable Energy Hydro"
+    ],
+    "LU": [
+      "LX",
+      "Renewable Energy Solar"
+    ],
+    "LW": [
+      "LX",
+      "Renewable Energy Wind"
+    ],
+    "LB": [
+      "LX",
+      "Renewable Energy Biomass"
+    ],
+    "LI": [
+      "LX",
+      "Renewable Energy Geothermal"
+    ],
+    "LN": [
+      "LX",
+      "Non-Renewable Energy Generation"
+    ],
+    "LT": [
+      "LX",
+      "Energy Transmission and Distribution"
+    ],
+    "LP": [
+      "LX",
+      "Public Administration - Energy and Extractives"
+    ],
+    "LZ": [
+      "LX",
+      "Other Energy and Extractives"
+    ],
+    "FA": [
+      "FX",
+      "Banking Institutions"
+    ],
+    "FD": [
+      "FX",
+      "Insurance and Pension"
+    ],
+    "FK": [
+      "FX",
+      "Capital Markets"
+    ],
+    "FP": [
+      "FX",
+      "Public Administration - Financial Sector"
+    ],
+    "FL": [
+      "FX",
+      "Other Non-bank Financial Institutions"
+    ],
+    "HG": [
+      "HX",
+      "Health"
+    ],
+    "HQ": [
+      "HX",
+      "Health Facilities and Construction"
+    ],
+    "HF": [
+      "HX",
+      "Public Administration - Health"
+    ],
+    "SA": [
+      "SX",
+      "Social Protection"
+    ],
+    "SG": [
+      "SX",
+      "Public Administration - Social Protection"
+    ],
+    "YA": [
+      "YX",
+      "Agricultural Markets, Commercialization and Agri-business"
+    ],
+    "YH": [
+      "YX",
+      "Housing Construction"
+    ],
+    "YY": [
+      "YX",
+      "Trade"
+    ],
+    "YS": [
+      "YX",
+      "Services"
+    ],
+    "YM": [
+      "YX",
+      "Manufacturing"
+    ],
+    "YT": [
+      "YX",
+      "Tourism"
+    ],
+    "YF": [
+      "YX",
+      "Public Administration - Industry, Trade and Services"
+    ],
+    "YZ": [
+      "YX",
+      "Other Industry, Trade and Services"
+    ],
+    "CI": [
+      "CX",
+      "ICT Infrastructure"
+    ],
+    "CS": [
+      "CX",
+      "ICT Services"
+    ],
+    "CF": [
+      "CX",
+      "Public Administration - Information and Communications Technologies"
+    ],
+    "CZ": [
+      "CX",
+      "Other Information and Communications Technologies"
+    ],
+    "BC": [
+      "BX",
+      "Central Government (Central Agencies)"
+    ],
+    "BH": [
+      "BX",
+      "Sub-National Government"
+    ],
+    "BG": [
+      "BX",
+      "Law and Justice"
+    ],
+    "BZ": [
+      "BX",
+      "Other Public Administration"
+    ],
+    "TI": [
+      "TX",
+      "Rural and Inter-Urban Roads"
+    ],
+    "TW": [
+      "TX",
+      "Railways"
+    ],
+    "TV": [
+      "TX",
+      "Aviation"
+    ],
+    "TP": [
+      "TX",
+      "Ports/Waterways"
+    ],
+    "TC": [
+      "TX",
+      "Urban Transport"
+    ],
+    "TF": [
+      "TX",
+      "Public Administration - Transportation"
+    ],
+    "TZ": [
+      "TX",
+      "Other Transportation"
+    ],
+    "WA": [
+      "WX",
+      "Sanitation"
+    ],
+    "WB": [
+      "WX",
+      "Waste Management"
+    ],
+    "WC": [
+      "WX",
+      "Water Supply"
+    ],
+    "WF": [
+      "WX",
+      "Public Administration - Water, Sanitation and Waste Management"
+    ],
+    "WZ": [
+      "WX",
+      "Other Water Supply, Sanitation and Waste Management"
+    ]
+  },
+  "legacy": {
+    "AB": [
+      "Agricultural Extension and Research",
+      [
+        [
+          "AB",
+          100
+        ]
+      ]
+    ],
+    "AH": [
+      "Crops",
+      [
+        [
+          "AH",
+          100
+        ]
+      ]
+    ],
+    "AI": [
+      "Irrigation and Drainage",
+      [
+        [
+          "AI",
+          100
+        ]
+      ]
+    ],
+    "AJ": [
+      "Animal Production and Fishing",
+      [
+        [
+          "AF",
+          50
+        ],
+        [
+          "AL",
+          50
+        ]
+      ]
+    ],
+    "AT": [
+      "Forestry",
+      [
+        [
+          "AT",
+          100
+        ]
+      ]
+    ],
+    "AZ": [
+      "General Agriculture",
+      [
+        [
+          "AZ",
+          100
+        ]
+      ]
+    ],
+    "BC": [
+      "Central Government Administration",
+      [
+        [
+          "BC",
+          100
+        ]
+      ]
+    ],
+    "BE": [
+      "Compulsory Pension and Unemployment Insurance",
+      [
+        [
+          "SG",
+          100
+        ]
+      ]
+    ],
+    "BG": [
+      "Law and Justice",
+      [
+        [
+          "BG",
+          100
+        ]
+      ]
+    ],
+    "BH": [
+      "Sub-National Government Administration",
+      [
+        [
+          "BH",
+          100
+        ]
+      ]
+    ],
+    "BK": [
+      "Compulsory Health Finance",
+      [
+        [
+          "HF",
+          100
+        ]
+      ]
+    ],
+    "BL": [
+      "Public Administration - Agriculture, Fishing and Forestry",
+      [
+        [
+          "AK",
+          100
+        ]
+      ]
+    ],
+    "BM": [
+      "Public Administration - Information and Communications",
+      [
+        [
+          "CF",
+          100
+        ]
+      ]
+    ],
+    "BN": [
+      "Public Administration - Education",
+      [
+        [
+          "EF",
+          100
+        ]
+      ]
+    ],
+    "BO": [
+      "Public Administration - Financial Sector",
+      [
+        [
+          "FP",
+          100
+        ]
+      ]
+    ],
+    "BQ": [
+      "Public Administration - Health",
+      [
+        [
+          "HF",
+          100
+        ]
+      ]
+    ],
+    "BS": [
+      "Public Administration - Other Social Services",
+      [
+        [
+          "SG",
+          100
+        ]
+      ]
+    ],
+    "BT": [
+      "Public Administration - Industry and Trade",
+      [
+        [
+          "YF",
+          100
+        ]
+      ]
+    ],
+    "BU": [
+      "Public Administration - Energy and Mining",
+      [
+        [
+          "LP",
+          100
+        ]
+      ]
+    ],
+    "BV": [
+      "Public Administration - Transportation",
+      [
+        [
+          "TF",
+          100
+        ]
+      ]
+    ],
+    "BW": [
+      "Public Administration - Water, Sanitation and Flood Protection",
+      [
+        [
+          "WF",
+          100
+        ]
+      ]
+    ],
+    "BZ": [
+      "General Public Administration",
+      [
+        [
+          "BZ",
+          100
+        ]
+      ]
+    ],
+    "CA": [
+      "Information Technology",
+      [
+        [
+          "CS",
+          50
+        ],
+        [
+          "CF",
+          25
+        ],
+        [
+          "CZ",
+          25
+        ]
+      ]
+    ],
+    "CT": [
+      "Telecommunications",
+      [
+        [
+          "CI",
+          100
+        ]
+      ]
+    ],
+    "CZ": [
+      "General Information and Communications",
+      [
+        [
+          "CZ",
+          100
+        ]
+      ]
+    ],
+    "EC": [
+      "Pre-Primary Education",
+      [
+        [
+          "EC",
+          100
+        ]
+      ]
+    ],
+    "EL": [
+      "Adult Literacy/Non-Formal Education",
+      [
+        [
+          "EL",
+          100
+        ]
+      ]
+    ],
+    "EP": [
+      "Primary Education",
+      [
+        [
+          "EP",
+          100
+        ]
+      ]
+    ],
+    "ES": [
+      "Secondary Education",
+      [
+        [
+          "ES",
+          100
+        ]
+      ]
+    ],
+    "ET": [
+      "Tertiary Education",
+      [
+        [
+          "ET",
+          100
+        ]
+      ]
+    ],
+    "EV": [
+      "Vocational Training",
+      [
+        [
+          "EW",
+          100
+        ]
+      ]
+    ],
+    "EZ": [
+      "General Education",
+      [
+        [
+          "EZ",
+          100
+        ]
+      ]
+    ],
+    "FA": [
+      "Banking",
+      [
+        [
+          "FA",
+          100
+        ]
+      ]
+    ],
+    "FB": [
+      "Non-Compulsory Health Finance",
+      [
+        [
+          "FD",
+          100
+        ]
+      ]
+    ],
+    "FC": [
+      "Housing Finance",
+      [
+        [
+          "FA",
+          50
+        ],
+        [
+          "FL",
+          50
+        ]
+      ]
+    ],
+    "FD": [
+      "Non-Compulsory Pensions and Insurance",
+      [
+        [
+          "FD",
+          100
+        ]
+      ]
+    ],
+    "FG": [
+      "Payments, Settlements and Remittance Systems",
+      [
+        [
+          "FL",
+          50
+        ],
+        [
+          "YS",
+          50
+        ]
+      ]
+    ],
+    "FH": [
+      "SME Finance",
+      [
+        [
+          "FA",
+          75
+        ],
+        [
+          "FL",
+          25
+        ]
+      ]
+    ],
+    "FI": [
+      "Microfinance",
+      [
+        [
+          "FA",
+          75
+        ],
+        [
+          "FL",
+          25
+        ]
+      ]
+    ],
+    "FK": [
+      "Capital Markets",
+      [
+        [
+          "FK",
+          100
+        ]
+      ]
+    ],
+    "FL": [
+      "Other Non-Bank Financial Intermediaries",
+      [
+        [
+          "FL",
+          100
+        ]
+      ]
+    ],
+    "FR": [
+      "Credit Reporting and Secured Transactions",
+      [
+        [
+          "FL",
+          50
+        ],
+        [
+          "YS",
+          50
+        ]
+      ]
+    ],
+    "FZ": [
+      "General Finance",
+      [
+        [
+          "FL",
+          100
+        ]
+      ]
+    ],
+    "JA": [
+      "Health",
+      [
+        [
+          "HG",
+          100
+        ]
+      ]
+    ],
+    "JB": [
+      "Other Social Services",
+      [
+        [
+          "SA",
+          100
+        ]
+      ]
+    ],
+    "LA": [
+      "Energy Efficiency in Heat and Power",
+      [
+        [
+          "LZ",
+          100
+        ]
+      ]
+    ],
+    "LC": [
+      "Oil and Gas",
+      [
+        [
+          "LC",
+          100
+        ]
+      ]
+    ],
+    "LG": [
+      "Thermal Power Generation",
+      [
+        [
+          "LN",
+          100
+        ]
+      ]
+    ],
+    "LH": [
+      "Hydropower",
+      [
+        [
+          "LH",
+          100
+        ]
+      ]
+    ],
+    "LM": [
+      "Coal Mining",
+      [
+        [
+          "LM",
+          100
+        ]
+      ]
+    ],
+    "LR": [
+      "Other Renewable Energy",
+      [
+        [
+          "LI",
+          25
+        ],
+        [
+          "LB",
+          25
+        ],
+        [
+          "LU",
+          25
+        ],
+        [
+          "LW",
+          25
+        ]
+      ]
+    ],
+    "LS": [
+      "Other Mining and Extractive Industries",
+      [
+        [
+          "LM",
+          100
+        ]
+      ]
+    ],
+    "LT": [
+      "Transmission and Distribution of Electricity",
+      [
+        [
+          "LT",
+          100
+        ]
+      ]
+    ],
+    "LZ": [
+      "General Energy",
+      [
+        [
+          "LZ",
+          100
+        ]
+      ]
+    ],
+    "TC": [
+      "Urban Transport",
+      [
+        [
+          "TC",
+          100
+        ]
+      ]
+    ],
+    "TI": [
+      "Rural and Inter-Urban Roads and Highways",
+      [
+        [
+          "TI",
+          100
+        ]
+      ]
+    ],
+    "TP": [
+      "Ports, Waterways and Shipping",
+      [
+        [
+          "TP",
+          100
+        ]
+      ]
+    ],
+    "TV": [
+      "Aviation",
+      [
+        [
+          "TV",
+          100
+        ]
+      ]
+    ],
+    "TW": [
+      "Railways",
+      [
+        [
+          "TW",
+          100
+        ]
+      ]
+    ],
+    "TZ": [
+      "General Transportation",
+      [
+        [
+          "TZ",
+          100
+        ]
+      ]
+    ],
+    "WA": [
+      "Sanitation",
+      [
+        [
+          "WA",
+          100
+        ]
+      ]
+    ],
+    "WB": [
+      "Solid Waste Management",
+      [
+        [
+          "WB",
+          100
+        ]
+      ]
+    ],
+    "WC": [
+      "Water Supply",
+      [
+        [
+          "WC",
+          100
+        ]
+      ]
+    ],
+    "WD": [
+      "Flood Protection",
+      [
+        [
+          "WZ",
+          70
+        ],
+        [
+          "TZ",
+          15
+        ],
+        [
+          "RZ",
+          15
+        ]
+      ]
+    ],
+    "WT": [
+      "Wastewater Collection and Transportation",
+      [
+        [
+          "WA",
+          100
+        ]
+      ]
+    ],
+    "WV": [
+      "Wastewater Treatment and Disposal",
+      [
+        [
+          "WA",
+          100
+        ]
+      ]
+    ],
+    "WZ": [
+      "General Water, Sanitation and Flood Protection",
+      [
+        [
+          "WZ",
+          100
+        ]
+      ]
+    ],
+    "YA": [
+      "Agro-Industry, Marketing and Trade",
+      [
+        [
+          "YA",
+          100
+        ]
+      ]
+    ],
+    "YC": [
+      "Housing Construction",
+      [
+        [
+          "YH",
+          100
+        ]
+      ]
+    ],
+    "YD": [
+      "Petrochemicals and Fertilizers",
+      [
+        [
+          "YZ",
+          100
+        ]
+      ]
+    ],
+    "YW": [
+      "Other Industry",
+      [
+        [
+          "YZ",
+          100
+        ]
+      ]
+    ],
+    "YY": [
+      "Other Domestic and International Trade",
+      [
+        [
+          "YY",
+          100
+        ]
+      ]
+    ],
+    "YZ": [
+      "General Industry and Trade",
+      [
+        [
+          "YZ",
+          100
+        ]
+      ]
+    ]
+  },
+  "current_projects_api": {
+    "retrieved_on": "2026-12-12",
+    "taxonomy": "FY25 native reference, not a crosswalk to FY17",
+    "evidence": [
+      {
+        "project_id": "P500567",
+        "url": "https://search.worldbank.org/api/v3/projects?format=json&id=P500567&rows=1&fl=id%2Cmajor_sectors",
+        "major_name": "Digital Development",
+        "major_code": "DDX",
+        "name": "Digital Infrastructure",
+        "code": "DDI"
+      },
+      {
+        "project_id": "P500567",
+        "url": "https://search.worldbank.org/api/v3/projects?format=json&id=P500567&rows=1&fl=id%2Cmajor_sectors",
+        "major_name": "Digital Development",
+        "major_code": "DDX",
+        "name": "Digital Social Sectors",
+        "code": "DDS"
+      },
+      {
+        "project_id": "P500567",
+        "url": "https://search.worldbank.org/api/v3/projects?format=json&id=P500567&rows=1&fl=id%2Cmajor_sectors",
+        "major_name": "Energy and Mineral Resources",
+        "major_code": "LLX",
+        "name": "Energy Generation - Hydro",
+        "code": "LLH"
+      },
+      {
+        "project_id": "P500567",
+        "url": "https://search.worldbank.org/api/v3/projects?format=json&id=P500567&rows=1&fl=id%2Cmajor_sectors",
+        "major_name": "Energy and Mineral Resources",
+        "major_code": "LLX",
+        "name": "Public Administration - Energy",
+        "code": "LLP"
+      },
+      {
+        "project_id": "P500567",
+        "url": "https://search.worldbank.org/api/v3/projects?format=json&id=P500567&rows=1&fl=id%2Cmajor_sectors",
+        "major_name": "Energy and Mineral Resources",
+        "major_code": "LLX",
+        "name": "Energy Networks and Storage",
+        "code": "LLT"
+      },
+      {
+        "project_id": "P500567",
+        "url": "https://search.worldbank.org/api/v3/projects?format=json&id=P500567&rows=1&fl=id%2Cmajor_sectors",
+        "major_name": "Energy and Mineral Resources",
+        "major_code": "LLX",
+        "name": "Energy Generation - Solar",
+        "code": "LLU"
+      },
+      {
+        "project_id": "P500567",
+        "url": "https://search.worldbank.org/api/v3/projects?format=json&id=P500567&rows=1&fl=id%2Cmajor_sectors",
+        "major_name": "Energy and Mineral Resources",
+        "major_code": "LLX",
+        "name": "Energy Generation - Wind",
+        "code": "LLW"
+      },
+      {
+        "project_id": "P514497",
+        "url": "https://search.worldbank.org/api/v3/projects?format=json&id=P514497&rows=1&fl=id%2Cmajor_sectors",
+        "major_name": "Digital Development",
+        "major_code": "DDX",
+        "name": "Digital Government - Public Administration",
+        "code": "DDG"
+      },
+      {
+        "project_id": "P514497",
+        "url": "https://search.worldbank.org/api/v3/projects?format=json&id=P514497&rows=1&fl=id%2Cmajor_sectors",
+        "major_name": "Digital Development",
+        "major_code": "DDX",
+        "name": "Cybersecurity",
+        "code": "DDC"
+      },
+      {
+        "project_id": "P514497",
+        "url": "https://search.worldbank.org/api/v3/projects?format=json&id=P514497&rows=1&fl=id%2Cmajor_sectors",
+        "major_name": "Digital Development",
+        "major_code": "DDX",
+        "name": "Digital Economy - Digital Industry",
+        "code": "DDE"
+      },
+      {
+        "project_id": "P514497",
+        "url": "https://search.worldbank.org/api/v3/projects?format=json&id=P514497&rows=1&fl=id%2Cmajor_sectors",
+        "major_name": "Social Sustainability and Inclusion",
+        "major_code": "NNX",
+        "name": "Public Administration - Social Risk Management",
+        "code": "NNF"
+      },
+      {
+        "project_id": "P514497",
+        "url": "https://search.worldbank.org/api/v3/projects?format=json&id=P514497&rows=1&fl=id%2Cmajor_sectors",
+        "major_name": "Social Sustainability and Inclusion",
+        "major_code": "NNX",
+        "name": "Social Inclusion",
+        "code": "NNI"
+      },
+      {
+        "project_id": "P514501",
+        "url": "https://search.worldbank.org/api/v3/projects?format=json&id=P514501&rows=1&fl=id%2Cmajor_sectors",
+        "major_name": "Energy and Mineral Resources",
+        "major_code": "LLX",
+        "name": "Gases for Energy Transition",
+        "code": "LLG"
+      },
+      {
+        "project_id": "P514501",
+        "url": "https://search.worldbank.org/api/v3/projects?format=json&id=P514501&rows=1&fl=id%2Cmajor_sectors",
+        "major_name": "Energy and Mineral Resources",
+        "major_code": "LLX",
+        "name": "Other - Energy and Mineral Resources",
+        "code": "LLZ"
+      },
+      {
+        "project_id": "P518458",
+        "url": "https://search.worldbank.org/api/v3/projects?format=json&id=P518458&rows=1&fl=id%2Cmajor_sectors",
+        "major_name": "Social Sustainability and Inclusion",
+        "major_code": "NNX",
+        "name": "Social Cohesion and Resilience",
+        "code": "NNC"
+      },
+      {
+        "project_id": "P513629",
+        "url": "https://search.worldbank.org/api/v3/projects?format=json&id=P513629&rows=1&fl=id%2Cmajor_sectors",
+        "major_name": "Energy and Mineral Resources",
+        "major_code": "LLX",
+        "name": "Energy Generation - Non-Renewable",
+        "code": "LLN"
+      },
+      {
+        "project_id": "P513497",
+        "url": "https://search.worldbank.org/api/v3/projects?format=json&id=P513497&rows=1&fl=id%2Cmajor_sectors",
+        "major_name": "Energy and Mineral Resources",
+        "major_code": "LLX",
+        "name": "Mining Sustainability and Mine Closure",
+        "code": "LLM"
+      },
+      {
+        "project_id": "P513031",
+        "url": "https://search.worldbank.org/api/v3/projects?format=json&id=P513031&rows=1&fl=id%2Cmajor_sectors",
+        "major_name": "Energy and Mineral Resources",
+        "major_code": "LLX",
+        "name": "Energy Generation - Bioenergy",
+        "code": "LLB"
+      },
+      {
+        "project_id": "P510397",
+        "url": "https://search.worldbank.org/api/v3/projects?format=json&id=P510397&rows=1&fl=id%2Cmajor_sectors",
+        "major_name": "Energy and Mineral Resources",
+        "major_code": "LLX",
+        "name": "Energy Generation - Geothermal",
+        "code": "LLI"
+      }
+    ]
+  }
+}

@@ -1,0 +1,83 @@
+{
+  "historical": [
+    "61332",
+    "63917",
+    "41266849220.01",
+    "2016-07-01",
+    "2019-06-30"
+  ],
+  "historical_allocations": [
+    "63917",
+    "46312",
+    "43446019258.75"
+  ],
+  "historical_holdout": [
+    "403",
+    "1313",
+    "2179170038.74"
+  ],
+  "current": [
+    "287003",
+    "299422",
+    "134303597682.27",
+    "2019-07-01",
+    "2026-11-23"
+  ],
+  "combined": [
+    "348335",
+    "348335",
+    "363339",
+    "175570446902.28"
+  ],
+  "legacy": [
+    "146802",
+    "2000-07-01",
+    "2016-06-30"
+  ],
+  "search": [
+    "495137",
+    "3"
+  ],
+  "bronze_source_rows": [
+    "63917"
+  ],
+  "historical_quarantine": [
+    "0"
+  ],
+  "historical_temporal_errors": [
+    "0"
+  ],
+  "historical_allocation_orphans": [
+    "0"
+  ],
+  "historical_project_orphans": [
+    "0"
+  ],
+  "historical_review_unknown": [
+    "3160"
+  ],
+  "supplier_candidates": [
+    "9221",
+    "9132",
+    "7"
+  ],
+  "step_trends": [
+    "348335",
+    "363339",
+    "175570446902.28"
+  ],
+  "step_projects": [
+    "348335",
+    "363339",
+    "175570446902.28"
+  ],
+  "step_benchmarks": [
+    "348335"
+  ],
+  "historical_amount_errors": [
+    "0"
+  ],
+  "current_suppliers": [
+    "191617"
+  ]
+}

@@ -85,7 +85,7 @@ class PublicRelease(unittest.TestCase):
         return self.app.invoke({"request":request})["result"]
 
     def test_real_financial_query_and_parameter_binding(self):
-        result=self.query("Count and total signing records")
+        result=self.query("Count and total signing records",award_series="current_step")
         self.assertEqual(result.execution_status,"answered")
         self.assertEqual(result.validation["replayed_queries"],1)
         self.assertEqual(self.query("Count",region="' OR 1=1 --").execution_status,"abstained")
@@ -120,3 +120,13 @@ class PublicRelease(unittest.TestCase):
         result=app.invoke({"request":request})["result"]
         self.assertIn("deterministic evidence retained",result.provider_status)
         self.assertGreater(len(result.supporting_evidence),0)
+
+
+def test_model_cannot_expand_orphaned_reference_to_portfolio():
+    from procureiq.copilot.model_intent import ProposedIntent, resolve
+
+    request = Request(question="What was their reported award value?")
+    proposal = ProposedIntent(metric="award_value", follow_up=False)
+    _, route, _, question = resolve(None, request, proposal)
+    assert route == "unsupported"
+    assert "count or measure" in question

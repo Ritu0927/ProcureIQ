@@ -1,0 +1,21 @@
+{
+  "historical": "SELECT COUNT(*), SUM(source_allocations), CAST(SUM(eligible_reported_amount_usd) AS DECIMAL(30,2)), MIN(signing_date), MAX(signing_date) FROM {gold}.historical_step_awards",
+  "historical_allocations": "SELECT COUNT(*), COUNT(DISTINCT supplier_id), CAST(SUM(amount_usd) AS DECIMAL(30,2)) FROM {silver}.historical_allocations WHERE supplier_id IS NOT NULL AND lower(trim(supplier_id_raw)) NOT IN ('', '0', 'null')",
+  "historical_holdout": "SELECT COUNT(*), SUM(source_allocations), CAST(SUM(published_allocation_sum_usd) AS DECIMAL(30,2)) FROM {silver}.historical_contracts WHERE allocation_status='unequal_reported_shares' AND eligible_reported_amount_usd IS NULL",
+  "current": "SELECT COUNT(*), SUM(source_allocations), CAST(SUM(eligible_reported_amount_usd) AS DECIMAL(30,2)), MIN(signing_date), MAX(signing_date) FROM {gold}.current_step_awards",
+  "combined": "SELECT COUNT(*), COUNT(DISTINCT contract_id), SUM(source_allocations), CAST(SUM(eligible_reported_amount_usd) AS DECIMAL(30,2)) FROM {gold}.combined_step_awards",
+  "legacy": "SELECT COUNT(*), MIN(signing_date), MAX(signing_date) FROM {gold}.legacy_prior_review_awards",
+  "search": "SELECT COUNT(*), COUNT(DISTINCT award_series) FROM {gold}.contract_search",
+  "bronze_source_rows": "SELECT COUNT(*) FROM {bronze}.awards",
+  "historical_quarantine": "SELECT COUNT(*) FROM {silver}.historical_quarantine",
+  "historical_temporal_errors": "SELECT COUNT(*) FROM {silver}.historical_contracts WHERE signing_date IS NULL OR snapshot_date IS NULL OR signing_date > snapshot_date OR signing_date < DATE '2016-07-01' OR signing_date >= DATE '2019-07-01' OR reported_fiscal_year IS NULL OR reported_fiscal_year <> year(signing_date) + CASE WHEN month(signing_date) >= 7 THEN 1 ELSE 0 END",
+  "historical_allocation_orphans": "SELECT COUNT(*) FROM {silver}.historical_allocations a LEFT JOIN {silver}.historical_contracts c ON a.contract_id=c.contract_id LEFT JOIN {silver}.historical_suppliers s ON a.supplier_id=s.supplier_id LEFT JOIN {bronze}.awards b ON a.source_id=b.source_id AND a.source_row=b.source_row WHERE c.contract_id IS NULL OR s.supplier_id IS NULL OR b.source_id IS NULL",
+  "historical_project_orphans": "SELECT COUNT(*) FROM {silver}.historical_contracts c LEFT JOIN {silver}.projects p ON c.project_id=p.project_id WHERE p.project_id IS NULL",
+  "historical_review_unknown": "SELECT COUNT(*) FROM {silver}.historical_award_context WHERE review_type='Unknown'",
+  "supplier_candidates": "SELECT COUNT(*), SUM(CASE WHEN shared_normalized_name THEN 1 ELSE 0 END), SUM(CASE WHEN NOT shared_source_country_key THEN 1 ELSE 0 END) FROM {silver}.step_supplier_id_review WHERE review_status='unverified'",
+  "step_trends": "SELECT SUM(signed_contracts), SUM(source_allocation_rows), CAST(SUM(eligible_reported_amount_usd) AS DECIMAL(30,2)) FROM {gold}.step_trends",
+  "step_projects": "SELECT SUM(signed_contracts), SUM(source_allocation_rows), CAST(SUM(eligible_reported_amount_usd) AS DECIMAL(30,2)) FROM {gold}.step_project_profiles",
+  "step_benchmarks": "SELECT SUM(signed_contracts) FROM {gold}.step_benchmarks",
+  "historical_amount_errors": "SELECT COUNT(*) FROM {silver}.historical_contracts c LEFT JOIN (SELECT contract_id, count(*) AS allocations, sum(amount_usd) AS total FROM {silver}.historical_allocations GROUP BY contract_id) a ON c.contract_id=a.contract_id WHERE a.allocations IS NULL OR a.allocations<>c.source_allocations OR a.total<>c.published_allocation_sum_usd OR (c.allocation_status='publisher_policy_consistent' AND (c.eligible_reported_amount_usd IS NULL OR a.total<>c.eligible_reported_amount_usd)) OR (c.allocation_status<>'publisher_policy_consistent' AND c.eligible_reported_amount_usd IS NOT NULL)",
+  "current_suppliers": "SELECT COUNT(*) FROM {silver}.current_supplier_keys"
+}

@@ -25,3 +25,13 @@ def model_name():
     value=os.environ.get("PROCUREIQ_OLLAMA_MODEL")
     # Ollama's `-cloud` tags could send a request off-machine through the local daemon.
     return value if value and value in {"qwen2.5:0.5b-instruct","qwen2.5:1.5b-instruct"} else None
+
+
+def interpret_question(context, model, prompt, schema):
+    # Full sentences and four-phase drafts take longer than a short intent.
+    timeout = 60 if {"findings", "preparation"} & schema.get("properties", {}).keys() else 25
+    client=Client(host="http://127.0.0.1:11434",timeout=timeout)
+    result=client.chat(model=model,format=schema,stream=False,options={"temperature":0,"num_predict":280},
+        messages=[{"role":"system","content":prompt},
+                  {"role":"user","content":json.dumps(context,ensure_ascii=False)}])
+    return result.message.content,result.model

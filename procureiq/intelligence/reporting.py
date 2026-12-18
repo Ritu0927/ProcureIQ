@@ -30,10 +30,12 @@ def export(response, folder, name):
             for item in findings:
                 evidence=item.evidence
                 details=", ".join(f"{key}={item.values[key]}" for key in
-                    ("event_date","category","eligible_reported_amount_usd","signed_contract_count",
+                    ("award_series","event_date","category","cohort","eligible_reported_amount_usd","signed_contract_count",
                     "review_score","follow_up","recommendation","classification_for_review") if key in item.values)
                 link=f" [Source]({evidence.source_url})" if evidence.source_url else ""
                 lines.append(f"- {item.text} {details}{link}")
+                for source in item.values.get("source_references", []):
+                    lines.append(f"  - [{source['dataset']} public snapshot]({source['url']})")
                 if evidence.evidence_type == "simulation":
                     lines.append(f"  - Hypothetical inputs with seed {item.values['seed']} and {item.values['trials']} trials. Deadline {item.values['deadline_days']} days.")
                     for scenario,stats in item.values.get("results",{}).items():
