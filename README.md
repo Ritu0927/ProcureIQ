@@ -7,9 +7,9 @@ A signed contract tells you who won and how much was awarded. A project report m
 
 ![Portfolio Overview with signing dates, eligible value and award distribution](docs/assets/portfolio.png)
 
-**[Explore the workflows](#04-product-walkthrough) · [Inspect the evidence](#08-evaluation-and-benchmarks) · [Run the synthetic demo](#12-getting-started)**
+**[Explore the workflows](#04-product-walkthrough) · [Inspect the evidence](#08-evaluation-and-benchmarks) · [Run on public data](#12-getting-started)**
 
-> **Try it locally.** Build nine fictional contracts and three documents with one command after setup. Ask *“What delayed utility procurement?”* and follow the citation to Harborview's site review. The screenshots and scale figures below use the full public-data snapshot.
+> **Run locally with public data.** Rebuild the portfolio from the included Parquet inputs and original World Bank documents. No cloud account is required. A small fictional fixture is available for testing.
 
 ## 01. The problem
 
@@ -84,7 +84,7 @@ flowchart TB
     A[Public award exports] --> B[Normalize and reconcile] --> C[DuckDB and Parquet]
     D[Public PDFs] --> E[PyMuPDF and selective OCR] --> F[Pages and evidence units]
     F --> G[SQLite FTS5]
-    F --> H[E5 and FAISS focused index]
+    F --> H[Focused E5 vectors]
   end
   subgraph Runtime["Local request processing"]
     UI[Next.js and React] <--> API[FastAPI]
@@ -92,7 +92,7 @@ flowchart TB
     API <--> P[Portfolio SQL and project records]
     API <--> S[NetworkX and NumPy simulation]
     L --> T[Approved SQL tools]
-    L --> R[Hybrid retrieval]
+    L --> R[BM25 and scoped FAISS search]
     L <--> M[Optional Ollama and Qwen]
     R --> V[Evidence checks]
     T --> V
@@ -210,7 +210,9 @@ Fusion found two additional anchors at ten but lost one at five versus BM25. Its
 
 These small, internally reviewed samples cannot establish general accuracy. Selected sentences may share a passage. The denominators differ. [Validation results, failures and reproduction](docs/evaluation.md)
 
-**Engineering checks.** The full suite uses retained releases. The clean checkout runs independently.
+**December 22 public rebuild.** A fresh checkout reproduced all seven controls. Python recorded 135 passes and six research-artifact skips. All 16 selected Chrome checks passed with local Qwen enabled. [Reproduce the checks](docs/evaluation.md#reproduce-the-public-build)
+
+**December 17 engineering checks.** These results used the original research release and its separate synthetic fixture. See the [December 22 rebuild results](docs/evaluation.md#december-22-public-snapshot) for the GitHub inputs.
 
 | Check | Observed result |
 |---|---|
@@ -240,7 +242,10 @@ procureiq/
   historical/    Historical release preparation
   intelligence/  Evidence, review and scheduling
   experiments/   Retrieval comparisons and Monte Carlo engine
+  feasibility/   Offline extraction and prevention studies
+  integration/   Model comparisons and parity checks
 databricks/      Offline lakehouse templates
+public_snapshot/ Projected Parquet, attribution and document manifest
 demo/            Fictional schema and fixture builder
 web/
   app/           Next.js application
@@ -252,7 +257,9 @@ docs/            Technical guides and browser captures
 
 ## 12. Getting started
 
-**Run the synthetic demo.** This uses the same application with fictional records and local extractive retrieval by default. The signed-award snapshot, trained embedding assets and review records are excluded from Git. Tested on macOS with Python 3.13, SQLite FTS5, Node.js 24.13.0 and npm. Keep the application on loopback.
+**Recommended · World Bank public data.** Use a fresh checkout with Python 3.13, Node.js 24, npm, Git, curl and SQLite FTS5. Tested on macOS with Apple silicon. Allow several GB of free space and keep the computer online during preparation. No Databricks account, cloud key or personal files are needed.
+
+### Prepare the data once
 
 ```sh
 git clone https://github.com/Ritu0927/ProcureIQ.git
@@ -260,37 +267,35 @@ cd ProcureIQ
 python3.13 -m venv .venv
 . .venv/bin/activate
 python -m pip install --upgrade pip==26.3.1
-python -m pip install -r requirements-demo.txt -c requirements-demo.lock
+python -m pip install -r requirements-public.txt
+python -m pip check
 npm ci --prefix web
-python -m demo.build
-python -m pytest -q
-PROCUREIQ_DEMO=1 python -m uvicorn procureiq.api.main:app --host 127.0.0.1 --port 8001
+unset PROCUREIQ_DEMO PROCUREIQ_DATA_BACKEND PROCUREIQ_API_URL
+python -m procureiq.public_setup
+npm run build --prefix web
 ```
 
-In another terminal from that clone's root run
+The [setup command](procureiq/public_setup.py) checks the [public inputs](public_snapshot/README.md), rebuilds DuckDB, downloads 158 publisher originals and pinned E5 assets, extracts text, runs selective OCR and creates the retrieval indexes. This CPU-intensive step takes several minutes. Wait for **Public snapshot ready**. If a download is interrupted, rerun the setup command in the same checkout. Content that fails checksum verification is rejected. Keep the checkout separate from any earlier research or demo installation.
+
+### Start the application
+
+In the same terminal run
 
 ```sh
-PROCUREIQ_API_URL=http://127.0.0.1:8001 npm run build --prefix web
-npm run start --prefix web -- --port 3001
-```
-
-Open [the demo](http://127.0.0.1:3001) and inspect [API health](http://127.0.0.1:3001/api/health). Try project **P900001**, compare the readiness reports in Document Library, then test a design delay in Planning & Risk. No cloud credentials or model downloads are required for the default synthetic path.
-
-<details>
-<summary>Optional local Qwen, hybrid retrieval and full snapshot setup</summary>
-
-For the **full snapshot**, follow the [release inventory and preparation sequence](docs/data-pipeline.md#reproduction-boundary). The exact frozen releases and review annotations are unavailable from a clone alone. In a separate checkout with those inputs, leave `PROCUREIQ_DEMO` unset.
-
-```sh
-python3.13 -m venv .venv
-. .venv/bin/activate
-python -m pip install --upgrade pip==26.3.1
-python -m pip install -r requirements-demo.txt -c requirements-demo.lock
-npm ci --prefix web
 python -m uvicorn procureiq.api.main:app --host 127.0.0.1 --port 8000
 ```
 
-For optional local generation in either setup, start Ollama and run these commands in the API terminal **before** starting Uvicorn. Ollama runs the Qwen model locally. Without generation the API retains SQL, simulation and extractive retrieval.
+In a second terminal inside the repository run
+
+```sh
+npm run start --prefix web
+```
+
+Open [ProcureIQ](http://127.0.0.1:3000) and check [API health](http://127.0.0.1:3000/api/health). Look for **Local snapshot** and **348,335 signed contracts**. On later visits, reactivate the virtual environment and start both services. Keep both on loopback.
+
+### Enable local Qwen
+
+Start [Ollama](https://ollama.com/) and run these commands in the API terminal before starting Uvicorn. If it is already running, restart the API after setting the variables.
 
 ```sh
 ollama pull qwen2.5:1.5b-instruct
@@ -298,9 +303,30 @@ export PROCUREIQ_GENERATION=ollama
 export PROCUREIQ_OLLAMA_MODEL=qwen2.5:1.5b-instruct
 ```
 
-To add E5 to a **fresh** synthetic setup, use `python -m procureiq.documents.embedding data/e5` followed by `python -m demo.build --e5-assets data/e5` in place of the default fixture build. This downloads the pinned [multilingual E5 model](https://huggingface.co/intfloat/multilingual-e5-small). Keep an existing demo directory intact by using another checkout.
+SQL, hybrid retrieval, extractive answers and schedule simulation work without generation. Try asking Copilot *“How much did Kenya award for works?”* Then investigate project P093775 and open its cited pages.
 
-For the full snapshot, in another terminal from the same root run `npm run build --prefix web` followed by `npm run start --prefix web`. See [test commands and prerequisites](docs/evaluation.md).
+[Installation profiles and feedback](docs/distribution.md) · [Regression and evaluation commands](docs/evaluation.md) · [Data lineage and reconstruction](docs/data-pipeline.md)
+
+<details>
+<summary>Optional testing mode · fictional records only</summary>
+
+Use a separate clone and fresh Python 3.13 virtual environment. This smaller fixture runs without publisher or model downloads. It cannot reproduce the portfolio metrics.
+
+```sh
+python -m pip install -r requirements-demo.txt -c requirements-demo.lock
+npm ci --prefix web
+python -m demo.build
+PROCUREIQ_DEMO=1 python -m uvicorn procureiq.api.main:app --host 127.0.0.1 --port 8001
+```
+
+In a second terminal in that clone run
+
+```sh
+PROCUREIQ_API_URL=http://127.0.0.1:8001 npm run build --prefix web
+npm run start --prefix web -- --port 3001
+```
+
+Open [the synthetic demo](http://127.0.0.1:3001). Try fictional project P900001.
 
 </details>
 

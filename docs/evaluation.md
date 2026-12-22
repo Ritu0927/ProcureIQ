@@ -1,4 +1,26 @@
-# Evaluation record · December 17, 2026
+# Evaluation record
+
+[Reproduce the public build](#reproduce-the-public-build)
+
+## December 22 public snapshot
+
+A clean checkout installed the public profile and built the portfolio from the Git-tracked Parquet inputs. It downloaded the document originals and E5 assets directly. No pre-existing warehouse, parsed files, model cache, user feedback or Databricks access was used.
+
+| Check | Public build result |
+|---|---|
+| Python regression suite | 135 passed, 6 skipped, 5 subtests passed, 9 warnings |
+| SQL validation | 67 warehouse checks and 35 historical controls matched |
+| Original versus projected records | All 375,999 candidate links retained their scores and ranks. No row differences across 1,509,030 quality issues |
+| Document reconstruction | 158 original hashes verified, 4,823 PDF pages, 20,916 lexical chunks, 881 focused vectors, 26,537 document graph edges |
+| Evidence replay | 62 citation checks and 35 Copilot references with no reported failures. No independent specialist reviews |
+| Frontend | TypeScript, production build and npm audit passed |
+| Final Chrome selection | 16 passed, including the live local Qwen checks, dashboard, queue, project evidence, comparison, planning, simulation and read-only history |
+
+The earlier browser pass on the rebuilt application had 70 passes and 11 configuration skips. The final 16 overlap with it. The six Python tests that need separate research packages passed separately against the retained artifacts. No live Databricks deployment was tested.
+
+An initial email mask introduced shared words in free text and changed linkage. The final projection masks address identifiers while preserving token distinctions. Candidate and quality comparisons above were rerun after that correction. A missing project-impact example was recovered from the original publisher page using a normalized text hash. No reviewer notes are distributed. OCR recovered 23 of 47 scan-marked pages. Across all extraction paths 55 pages still had no extracted text.
+
+## December 17 research release
 
 ## Verification matrix
 
@@ -61,40 +83,35 @@ All 30 units matched their project. Eight selected sentences passed the recorded
 
 All four returned actions addressed their constraint and matched the cited version, passage, page, project and link. Three were close parallels. Both negative controls abstained. The rejected substantive answer is separate from those controls. [Checklist tests](../tests/test_planning_generation.py)
 
-## Clean synthetic checks
+## Reproduce the public build
 
-Follow [Getting started](../README.md#12-getting-started) first. With Chrome installed and the API and frontend on ports 8001 and 3001, run the following from the repository root.
-
-```sh
-python -m pip check
-npm audit --prefix web
-cd web
-node_modules/.bin/tsc --noEmit --incremental false
-PROCUREIQ_CHROME_CHANNEL=chrome npm test -- --project=synthetic
-```
-
-## Reproduction with prepared releases
-
-Use a disposable copy with the frozen releases and reports. Some evaluators write reports. The retrieval experiment requires phase 5A and 5B caches, corrected embeddings, the final question file and the matching document release. The public synthetic edition cannot substitute for those inputs.
+After [public setup](../README.md#12-getting-started), run these commands in the project root. Tests use a disposable feedback store. The Copilot replay uses five document queries, a hypothetical schedule and independent SQL. It does not reproduce the separate 12-question ranking study.
 
 ```sh
 . .venv/bin/activate
+export PROCUREIQ_TEST_RELEASE="$PWD/data/warehouse/releases/public-v1"
 export PROCUREIQ_DOCUMENT_RELEASE="$PWD/data/documents/releases/$(python -c 'import json; print(json.load(open("reports/phase4/phase4-metrics.json"))["release_id"])')"
-export PROCUREIQ_TEST_RELEASE="$PWD/data/warehouse/releases/$(python -c 'import json; print(json.load(open("reports/phase3-metrics.json"))["release_id"])')"
-export PROCUREIQ_H2_TEST_RELEASE="$PWD/data/historical/h2/releases/159334475c9a350ba98e221f3b2a4036e3fa16f6a1e407f8ad9bf10c6c606b42"
-export PROCUREIQ_LAKEHOUSE_TEST=1 HF_HUB_OFFLINE=1
 export PROCUREIQ_APP_STORAGE="$(mktemp -d)"
-python -m pytest -q -rs --tb=short
-python -m procureiq.experiments.retrieval "$PROCUREIQ_DOCUMENT_RELEASE" data/phase5a data/phase5b "$(mktemp -d)" reports/phase5b/final-questions.json
+python -m pytest -q -rs
+python -m procureiq.copilot.evaluate
 python -m procureiq.intelligence.evaluate
 ```
 
-Run `python -m procureiq.copilot.evaluate` for the numerical and document replay. Start the full application on ports 8000 and 3000 for browser tests. The live checks require the local Qwen model and the full release. Optional authorization, restart and unavailable-model tests require separate configurations. Do not count skipped checks as passes.
+The setup already runs the intelligence evaluator to build evidence comparisons. It also verifies the seven portfolio and document controls. The original H2 landing package, historical feasibility audit and lakehouse transfer files are separate research artifacts. Tests that require these files skip in a public checkout.
+
+With Chrome installed, start the full application on ports 8000 and 3000 using Ollama and Qwen. Keep review writes disabled for the read-only suite. Run from the root in a new terminal.
 
 ```sh
 cd web
+node_modules/.bin/tsc --noEmit --incremental false
 PROCUREIQ_CHROME_CHANNEL=chrome PROCUREIQ_TEST_OLLAMA=live PROCUREIQ_BROWSER_LLM=ollama PROCUREIQ_LIVE_TWIN=1 npm test -- --project=snapshot
 ```
+
+For the separate fictional fixture, follow the optional testing section in the README. With ports 8001 and 3001 running in that clone, use `PROCUREIQ_CHROME_CHANNEL=chrome npm test --prefix web -- --project=synthetic`.
+
+## Original retrieval experiment
+
+The phase 5 experiment needs the original labeled question file, caches and corrected embeddings. They are outside the public rebuild. The archived ranking table above reports the historical experiment. Replaying the five public queries tests a different sample.
 
 ## Dependency review
 

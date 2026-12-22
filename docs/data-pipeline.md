@@ -38,13 +38,20 @@ Expected counts are 159 / 158 / 158, 4,823 and 150 / 24. A document can be assoc
 
 ## Reproduction boundary
 
-The [fictional builder](../demo/build.py) creates a self-contained warehouse, document database and keyword index under `data/demo`. It does not access the real award releases. The same FastAPI routes and React components consume both sets of records. The synthetic dataset has no historical STEP release or independent passage reviews. Its numbers cannot reproduce the portfolio benchmark.
+The [public quick start](../README.md#12-getting-started) uses [projected source inputs](../public_snapshot/README.md). Run it in a fresh checkout. In this workflow, Bronze materializes local tables from those Parquet columns. This avoids embedding machine-specific Parquet paths in DuckDB views. The original ingestion scripts remain available for new research releases.
 
-For the full local workflow, prepare a separate environment with `requirements-web.txt` for offline processing. The following order describes release dependencies. A fresh download will have different dates and hashes.
+| Local output | What creates it |
+|---|---|
+| `data/warehouse/releases/public-v1/procureiq.duckdb` | Current SQL stages, linkage, quality checks and structured evidence graph |
+| `data/historical/h2/releases/<id>/historical.duckdb` | Historical transformations, combined award views and 35 comparisons against the recorded H2 controls |
+| `data/documents/blobs` and `parsed` | Publisher downloads, SHA-256 verification, native extraction, RapidOCR and two targeted plan table repairs |
+| `data/documents/releases/<id>/documents.duckdb` | Pages, evidence units, claims, plan facts, graph nodes and edges |
+| `keywords.sqlite` and `vectors.npz` in that release | SQLite FTS5 index and the original focused embedding selection |
+| `data/models/e5` and `data/phase5b/corrected-focused.npz` | Pinned ONNX assets and corrected 384-dimensional E5 vectors |
+| `reports/` | Release pointers, local validation and comparison outputs |
 
-1. Use the [ingestion CLI](../procureiq/ingest.py) to capture an immutable snapshot. Verify file hashes before passing the snapshot and destination to the [warehouse builder](../procureiq/warehouse/__main__.py). The runtime resolves the warehouse ID from `reports/phase3-metrics.json`.
-2. Prepare the historical DS04691 source and manifest in `data/historical/h1/snapshot`. The [historical builder](../procureiq/historical/build.py) checks the original frozen warehouse digest. The full runtime requires the corresponding release, validation and [parity record](../procureiq/award_scope.py). Do not fabricate confirmations for fresh data.
-3. Run [document ingestion](../procureiq/documents/ingest.py) against the warehouse. The matching release under `data/documents/releases` needs the document store, keyword index and the release ID in `reports/phase4/phase4-metrics.json`. The full retriever also reads `data/models/e5` and `data/phase5b/corrected-focused.npz`. Vectors must match the release's chunk IDs.
-4. The comparison and diagnostics routes use phase 5B and phase 7 artifacts. Independently prepared source checks can be supplied in `data/reviewed/reviewed-passages.json`. The distributed placeholder contains no passages. Preserve original project, document, page and category references and recheck each anchor against its source.
+The [retriever](../procureiq/copilot/retrieval.py) constructs a FAISS inner-product index in memory for each eligible subset. There is no standalone FAISS file to download. The local graph tables and lexical index are regenerated. OCR warnings and empty pages remain visible in the extraction metrics. Document retrieval depends on publisher availability, the operating system and parser versions. Changed or missing source bytes stop the build. Preserve the original files and prepare a separately validated release if sources change.
+
+The [optional fixture](../demo/build.py) writes fictional records under `data/demo`. Keep this in a separate checkout. The original offline model comparisons, source exports, private review state and Databricks transfer packages are outside the public setup.
 
 The [earlier evaluation manifest](evaluation-provenance.json) describes the current-only edition. Its 28,270 catalog projects and 287,003 contracts use different denominators from the combined signed-award cohort. The historical source adds 61,332 contracts.
