@@ -41,3 +41,6 @@ web/next-env.d.ts
 *.faiss
 *.pdf
 *.docx
+
+# Reviewed public, column-selected benchmark inputs only
+!/public_snapshot/*.parquet

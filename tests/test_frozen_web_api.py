@@ -5,7 +5,7 @@ import pytest
 
 pytestmark = pytest.mark.skipif(
     not Path("reports/phase3-metrics.json").is_file(),
-    reason="requires the privately retained frozen evaluation release",
+    reason="requires the public snapshot from python -m procureiq.public_setup",
 )
 from fastapi.testclient import TestClient
 

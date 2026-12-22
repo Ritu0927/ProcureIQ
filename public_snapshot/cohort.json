@@ -1,0 +1,710 @@
+[
+  {
+    "project_id": "P146970",
+    "project_name": "Third Village Investment Project",
+    "country": "Kyrgyz Republic",
+    "status": "Closed",
+    "region": "europe and central asia",
+    "board_date": "2015-03-27",
+    "closing_date": "2024-11-30",
+    "works_contracts": 308,
+    "stratum": "closed_2024",
+    "country_rank": 1,
+    "stratum_rank": 1,
+    "wds_total": 156,
+    "explicit_project_records": 156,
+    "discovery_incomplete": false,
+    "available_types": {
+      "ICRR": 1,
+      "ICR": 1,
+      "PLAN": 91,
+      "ISR": 24,
+      "PAD": 1
+    },
+    "selected_types": {
+      "ICR": 1,
+      "ICRR": 1,
+      "ISR": 2,
+      "PAD": 1,
+      "PLAN": 2
+    },
+    "selection_reason": "ECA IPF, observed works awards, closing/status and country-diversified stratum"
+  },
+  {
+    "project_id": "P163592",
+    "project_name": "CASA1000 Community Support Project - Kyrgyz Republic",
+    "country": "Central Asia",
+    "status": "Closed",
+    "region": "europe and central asia",
+    "board_date": "2018-04-10",
+    "closing_date": "2024-12-31",
+    "works_contracts": 235,
+    "stratum": "closed_2024",
+    "country_rank": 1,
+    "stratum_rank": 2,
+    "wds_total": 126,
+    "explicit_project_records": 126,
+    "discovery_incomplete": false,
+    "available_types": {
+      "ICRR": 1,
+      "ICR": 1,
+      "PLAN": 81,
+      "ISR": 14,
+      "PAD": 1
+    },
+    "selected_types": {
+      "ICR": 1,
+      "ICRR": 1,
+      "ISR": 2,
+      "PAD": 1,
+      "PLAN": 2
+    },
+    "selection_reason": "ECA IPF, observed works awards, closing/status and country-diversified stratum"
+  },
+  {
+    "project_id": "P150327",
+    "project_name": "Local Economy and Infrastructure Development Project",
+    "country": "Armenia",
+    "status": "Closed",
+    "region": "europe and central asia",
+    "board_date": "2015-12-22",
+    "closing_date": "2024-12-31",
+    "works_contracts": 32,
+    "stratum": "closed_2024",
+    "country_rank": 1,
+    "stratum_rank": 3,
+    "wds_total": 238,
+    "explicit_project_records": 238,
+    "discovery_incomplete": false,
+    "available_types": {
+      "ICRR": 1,
+      "ISR": 20,
+      "PLAN": 133,
+      "PAD": 1
+    },
+    "selected_types": {
+      "ICRR": 1,
+      "ISR": 2,
+      "PAD": 1,
+      "PLAN": 2
+    },
+    "selection_reason": "ECA IPF, observed works awards, closing/status and country-diversified stratum"
+  },
+  {
+    "project_id": "P143580",
+    "project_name": "Energy Efficiency Project",
+    "country": "Bosnia and Herzegovina",
+    "status": "Closed",
+    "region": "europe and central asia",
+    "board_date": "2014-03-13",
+    "closing_date": "2024-02-29",
+    "works_contracts": 29,
+    "stratum": "closed_2024",
+    "country_rank": 1,
+    "stratum_rank": 4,
+    "wds_total": 126,
+    "explicit_project_records": 126,
+    "discovery_incomplete": false,
+    "available_types": {
+      "ICRR": 1,
+      "ICR": 1,
+      "ISR": 20,
+      "PLAN": 49,
+      "PAD": 1
+    },
+    "selected_types": {
+      "ICR": 1,
+      "ICRR": 1,
+      "ISR": 2,
+      "PAD": 1,
+      "PLAN": 2
+    },
+    "selection_reason": "ECA IPF, observed works awards, closing/status and country-diversified stratum"
+  },
+  {
+    "project_id": "P133703",
+    "project_name": "Horticulture Development Project",
+    "country": "Uzbekistan",
+    "status": "Closed",
+    "region": "europe and central asia",
+    "board_date": "2014-06-12",
+    "closing_date": "2024-06-30",
+    "works_contracts": 24,
+    "stratum": "closed_2024",
+    "country_rank": 1,
+    "stratum_rank": 5,
+    "wds_total": 83,
+    "explicit_project_records": 83,
+    "discovery_incomplete": false,
+    "available_types": {
+      "ICRR": 1,
+      "ICR": 1,
+      "ISR": 21,
+      "PLAN": 28,
+      "PAD": 1
+    },
+    "selected_types": {
+      "ICR": 1,
+      "ICRR": 1,
+      "ISR": 2,
+      "PAD": 1,
+      "PLAN": 2
+    },
+    "selection_reason": "ECA IPF, observed works awards, closing/status and country-diversified stratum"
+  },
+  {
+    "project_id": "P147521",
+    "project_name": "Second Regional and Municipal Infrastructure Development Project",
+    "country": "Georgia",
+    "status": "Closed",
+    "region": "europe and central asia",
+    "board_date": "2014-07-03",
+    "closing_date": "2024-08-30",
+    "works_contracts": 18,
+    "stratum": "closed_2024",
+    "country_rank": 1,
+    "stratum_rank": 6,
+    "wds_total": 155,
+    "explicit_project_records": 155,
+    "discovery_incomplete": false,
+    "available_types": {
+      "ICRR": 1,
+      "ICR": 1,
+      "ISR": 19,
+      "PLAN": 30,
+      "PAD": 1
+    },
+    "selected_types": {
+      "ICR": 1,
+      "ICRR": 1,
+      "ISR": 2,
+      "PAD": 1,
+      "PLAN": 2
+    },
+    "selection_reason": "ECA IPF, observed works awards, closing/status and country-diversified stratum"
+  },
+  {
+    "project_id": "P168233",
+    "project_name": "Rural Infrastructure Development Project",
+    "country": "Uzbekistan",
+    "status": "Closed",
+    "region": "europe and central asia",
+    "board_date": "2019-11-14",
+    "closing_date": "2026-06-30",
+    "works_contracts": 685,
+    "stratum": "closed_2025_2026",
+    "country_rank": 1,
+    "stratum_rank": 1,
+    "wds_total": 71,
+    "explicit_project_records": 71,
+    "discovery_incomplete": false,
+    "available_types": {
+      "PLAN": 35,
+      "ISR": 13,
+      "PAD": 1
+    },
+    "selected_types": {
+      "ISR": 2,
+      "PAD": 1,
+      "PLAN": 2
+    },
+    "selection_reason": "ECA IPF, observed works awards, closing/status and country-diversified stratum"
+  },
+  {
+    "project_id": "P148181",
+    "project_name": "Belarus Education Modernization Project",
+    "country": "Belarus",
+    "status": "Closed",
+    "region": "europe and central asia",
+    "board_date": "2015-09-17",
+    "closing_date": "2025-02-28",
+    "works_contracts": 147,
+    "stratum": "closed_2025_2026",
+    "country_rank": 1,
+    "stratum_rank": 2,
+    "wds_total": 109,
+    "explicit_project_records": 109,
+    "discovery_incomplete": false,
+    "available_types": {
+      "ICRR": 1,
+      "ICR": 1,
+      "ISR": 14,
+      "PLAN": 67,
+      "PAD": 1
+    },
+    "selected_types": {
+      "ICR": 1,
+      "ICRR": 1,
+      "ISR": 2,
+      "PAD": 1,
+      "PLAN": 2
+    },
+    "selection_reason": "ECA IPF, observed works awards, closing/status and country-diversified stratum"
+  },
+  {
+    "project_id": "P154778",
+    "project_name": "Sustainable Rural Water Supply and Sanitation Project",
+    "country": "Kyrgyz Republic",
+    "status": "Closed",
+    "region": "europe and central asia",
+    "board_date": "2016-09-30",
+    "closing_date": "2026-06-30",
+    "works_contracts": 125,
+    "stratum": "closed_2025_2026",
+    "country_rank": 1,
+    "stratum_rank": 3,
+    "wds_total": 187,
+    "explicit_project_records": 187,
+    "discovery_incomplete": false,
+    "available_types": {
+      "ISR": 23,
+      "PLAN": 116,
+      "PAD": 1
+    },
+    "selected_types": {
+      "ISR": 2,
+      "PAD": 1,
+      "PLAN": 2
+    },
+    "selection_reason": "ECA IPF, observed works awards, closing/status and country-diversified stratum"
+  },
+  {
+    "project_id": "P147460",
+    "project_name": "ODRA-VISTULA FLOOD MANAGEMENT PROJECT",
+    "country": "Poland",
+    "status": "Closed",
+    "region": "europe and central asia",
+    "board_date": "2015-07-23",
+    "closing_date": "2025-06-30",
+    "works_contracts": 38,
+    "stratum": "closed_2025_2026",
+    "country_rank": 1,
+    "stratum_rank": 4,
+    "wds_total": 184,
+    "explicit_project_records": 184,
+    "discovery_incomplete": false,
+    "available_types": {
+      "PLAN": 65,
+      "ICRR": 1,
+      "ICR": 1,
+      "ISR": 24,
+      "PAD": 1
+    },
+    "selected_types": {
+      "ICR": 1,
+      "ICRR": 1,
+      "ISR": 2,
+      "PAD": 1,
+      "PLAN": 2
+    },
+    "selection_reason": "ECA IPF, observed works awards, closing/status and country-diversified stratum"
+  },
+  {
+    "project_id": "P157117",
+    "project_name": "Inclusive Early Childhood Education and Care",
+    "country": "Serbia",
+    "status": "Closed",
+    "region": "europe and central asia",
+    "board_date": "2017-02-21",
+    "closing_date": "2025-05-29",
+    "works_contracts": 27,
+    "stratum": "closed_2025_2026",
+    "country_rank": 1,
+    "stratum_rank": 5,
+    "wds_total": 108,
+    "explicit_project_records": 108,
+    "discovery_incomplete": false,
+    "available_types": {
+      "ICRR": 1,
+      "ICR": 1,
+      "PLAN": 65,
+      "ISR": 16,
+      "PAD": 2
+    },
+    "selected_types": {
+      "ICR": 1,
+      "ICRR": 1,
+      "ISR": 2,
+      "PAD": 1,
+      "PLAN": 2
+    },
+    "selection_reason": "ECA IPF, observed works awards, closing/status and country-diversified stratum"
+  },
+  {
+    "project_id": "P148836",
+    "project_name": "Armenia Social Investment and Local Development Project",
+    "country": "Armenia",
+    "status": "Closed",
+    "region": "europe and central asia",
+    "board_date": "2015-03-13",
+    "closing_date": "2025-05-31",
+    "works_contracts": 25,
+    "stratum": "closed_2025_2026",
+    "country_rank": 1,
+    "stratum_rank": 6,
+    "wds_total": 249,
+    "explicit_project_records": 249,
+    "discovery_incomplete": false,
+    "available_types": {
+      "ICRR": 1,
+      "ICR": 1,
+      "ISR": 19,
+      "PLAN": 135,
+      "PAD": 1
+    },
+    "selected_types": {
+      "ICR": 1,
+      "ICRR": 1,
+      "ISR": 2,
+      "PAD": 1,
+      "PLAN": 2
+    },
+    "selection_reason": "ECA IPF, observed works awards, closing/status and country-diversified stratum"
+  },
+  {
+    "project_id": "P093775",
+    "project_name": "GEF Romania Integrated Nutrient Pollution Control Project",
+    "country": "Romania",
+    "status": "Closed",
+    "region": "europe and central asia",
+    "board_date": "2007-10-30",
+    "closing_date": "2023-12-31",
+    "works_contracts": 90,
+    "stratum": "closed_through_2023",
+    "country_rank": 1,
+    "stratum_rank": 1,
+    "wds_total": 133,
+    "explicit_project_records": 133,
+    "discovery_incomplete": false,
+    "available_types": {
+      "ICRR": 2,
+      "ICR": 2,
+      "ISR": 25,
+      "PLAN": 70,
+      "PAD": 1
+    },
+    "selected_types": {
+      "ICR": 1,
+      "ICRR": 1,
+      "ISR": 2,
+      "PAD": 1,
+      "PLAN": 2
+    },
+    "selection_reason": "ECA IPF, observed works awards, closing/status and country-diversified stratum"
+  },
+  {
+    "project_id": "P151102",
+    "project_name": "Integrated Forest Ecosystem Management",
+    "country": "Kyrgyz Republic",
+    "status": "Closed",
+    "region": "europe and central asia",
+    "board_date": "2015-11-24",
+    "closing_date": "2022-09-30",
+    "works_contracts": 32,
+    "stratum": "closed_through_2023",
+    "country_rank": 1,
+    "stratum_rank": 2,
+    "wds_total": 101,
+    "explicit_project_records": 101,
+    "discovery_incomplete": false,
+    "available_types": {
+      "ICRR": 1,
+      "ICR": 1,
+      "ISR": 15,
+      "PLAN": 63,
+      "PAD": 1
+    },
+    "selected_types": {
+      "ICR": 1,
+      "ICRR": 1,
+      "ISR": 2,
+      "PAD": 1,
+      "PLAN": 2
+    },
+    "selection_reason": "ECA IPF, observed works awards, closing/status and country-diversified stratum"
+  },
+  {
+    "project_id": "P154464",
+    "project_name": "Second Municipal Services Improvement Project",
+    "country": "North Macedonia",
+    "status": "Closed",
+    "region": "europe and central asia",
+    "board_date": "2016-01-11",
+    "closing_date": "2023-01-31",
+    "works_contracts": 31,
+    "stratum": "closed_through_2023",
+    "country_rank": 1,
+    "stratum_rank": 3,
+    "wds_total": 68,
+    "explicit_project_records": 68,
+    "discovery_incomplete": false,
+    "available_types": {
+      "ICRR": 1,
+      "ICR": 1,
+      "ISR": 15,
+      "PLAN": 28,
+      "PAD": 1
+    },
+    "selected_types": {
+      "ICR": 1,
+      "ICRR": 1,
+      "ISR": 2,
+      "PAD": 1,
+      "PLAN": 2
+    },
+    "selection_reason": "ECA IPF, observed works awards, closing/status and country-diversified stratum"
+  },
+  {
+    "project_id": "P133705",
+    "project_name": "Second Community Agriculture Resource Management and Competitiveness Project",
+    "country": "Armenia",
+    "status": "Closed",
+    "region": "europe and central asia",
+    "board_date": "2014-06-20",
+    "closing_date": "2022-10-31",
+    "works_contracts": 29,
+    "stratum": "closed_through_2023",
+    "country_rank": 1,
+    "stratum_rank": 4,
+    "wds_total": 179,
+    "explicit_project_records": 179,
+    "discovery_incomplete": false,
+    "available_types": {
+      "ICRR": 1,
+      "ISR": 18,
+      "PLAN": 100,
+      "PAD": 1
+    },
+    "selected_types": {
+      "ICRR": 1,
+      "ISR": 2,
+      "PAD": 1,
+      "PLAN": 2
+    },
+    "selection_reason": "ECA IPF, observed works awards, closing/status and country-diversified stratum"
+  },
+  {
+    "project_id": "P126130",
+    "project_name": "Tajikistan Health Services Improvement Project (HSIP)",
+    "country": "Tajikistan",
+    "status": "Closed",
+    "region": "europe and central asia",
+    "board_date": "2013-07-30",
+    "closing_date": "2023-06-30",
+    "works_contracts": 26,
+    "stratum": "closed_through_2023",
+    "country_rank": 1,
+    "stratum_rank": 5,
+    "wds_total": 173,
+    "explicit_project_records": 173,
+    "discovery_incomplete": false,
+    "available_types": {
+      "ICRR": 1,
+      "ICR": 1,
+      "ISR": 61,
+      "PLAN": 66,
+      "PAD": 1
+    },
+    "selected_types": {
+      "ICR": 1,
+      "ICRR": 1,
+      "ISR": 2,
+      "PAD": 1,
+      "PLAN": 2
+    },
+    "selection_reason": "ECA IPF, observed works awards, closing/status and country-diversified stratum"
+  },
+  {
+    "project_id": "P130013",
+    "project_name": "Kazakhstan Energy Efficiency Project",
+    "country": "Kazakhstan",
+    "status": "Closed",
+    "region": "europe and central asia",
+    "board_date": "2013-05-22",
+    "closing_date": "2022-06-30",
+    "works_contracts": 22,
+    "stratum": "closed_through_2023",
+    "country_rank": 1,
+    "stratum_rank": 6,
+    "wds_total": 53,
+    "explicit_project_records": 53,
+    "discovery_incomplete": false,
+    "available_types": {
+      "ICRR": 1,
+      "ICR": 1,
+      "PLAN": 11,
+      "ISR": 15,
+      "PAD": 2
+    },
+    "selected_types": {
+      "ICR": 1,
+      "ICRR": 1,
+      "ISR": 2,
+      "PAD": 1,
+      "PLAN": 2
+    },
+    "selection_reason": "ECA IPF, observed works awards, closing/status and country-diversified stratum"
+  },
+  {
+    "project_id": "P169168",
+    "project_name": "Early Childhood Development to Build Tajikistan’s Human Capital Project",
+    "country": "Tajikistan",
+    "status": "Active",
+    "region": "europe and central asia",
+    "board_date": "2020-04-30",
+    "closing_date": "2029-11-29",
+    "works_contracts": 137,
+    "stratum": "ongoing",
+    "country_rank": 1,
+    "stratum_rank": 1,
+    "wds_total": 117,
+    "explicit_project_records": 117,
+    "discovery_incomplete": false,
+    "available_types": {
+      "ISR": 14,
+      "PLAN": 60,
+      "PAD": 1
+    },
+    "selected_types": {
+      "ISR": 2,
+      "PAD": 1,
+      "PLAN": 2
+    },
+    "selection_reason": "ECA IPF, observed works awards, closing/status and country-diversified stratum"
+  },
+  {
+    "project_id": "P172562",
+    "project_name": "Turkey Resilient Landscape Integration Project (TULIP)",
+    "country": "Turkiye",
+    "status": "Active",
+    "region": "europe and central asia",
+    "board_date": "2021-06-09",
+    "closing_date": "2028-05-31",
+    "works_contracts": 94,
+    "stratum": "ongoing",
+    "country_rank": 1,
+    "stratum_rank": 2,
+    "wds_total": 244,
+    "explicit_project_records": 244,
+    "discovery_incomplete": false,
+    "available_types": {
+      "PLAN": 178,
+      "ISR": 15,
+      "PAD": 1
+    },
+    "selected_types": {
+      "ISR": 2,
+      "PAD": 1,
+      "PLAN": 2
+    },
+    "selection_reason": "ECA IPF, observed works awards, closing/status and country-diversified stratum"
+  },
+  {
+    "project_id": "P170178",
+    "project_name": "Croatia: Towards Sustainable, Equitable and Efficient Education Project",
+    "country": "Croatia",
+    "status": "Active",
+    "region": "europe and central asia",
+    "board_date": "2021-11-30",
+    "closing_date": "2027-06-30",
+    "works_contracts": 73,
+    "stratum": "ongoing",
+    "country_rank": 1,
+    "stratum_rank": 3,
+    "wds_total": 39,
+    "explicit_project_records": 39,
+    "discovery_incomplete": false,
+    "available_types": {
+      "PLAN": 16,
+      "ISR": 8,
+      "PAD": 1
+    },
+    "selected_types": {
+      "ISR": 2,
+      "PAD": 1,
+      "PLAN": 2
+    },
+    "selection_reason": "ECA IPF, observed works awards, closing/status and country-diversified stratum"
+  },
+  {
+    "project_id": "P170542",
+    "project_name": "Learning for the Future Project",
+    "country": "Kyrgyz Republic",
+    "status": "Active",
+    "region": "europe and central asia",
+    "board_date": "2020-03-31",
+    "closing_date": "2028-12-30",
+    "works_contracts": 64,
+    "stratum": "ongoing",
+    "country_rank": 1,
+    "stratum_rank": 4,
+    "wds_total": 90,
+    "explicit_project_records": 90,
+    "discovery_incomplete": false,
+    "available_types": {
+      "PLAN": 41,
+      "ISR": 13,
+      "PAD": 1
+    },
+    "selected_types": {
+      "ISR": 2,
+      "PAD": 1,
+      "PLAN": 2
+    },
+    "selection_reason": "ECA IPF, observed works awards, closing/status and country-diversified stratum"
+  },
+  {
+    "project_id": "P174135",
+    "project_name": "RESILAND CA+ Program: Uzbekistan Resilient Landscapes Restoration Project",
+    "country": "Central Asia",
+    "status": "Active",
+    "region": "europe and central asia",
+    "board_date": "2022-06-07",
+    "closing_date": "2028-09-15",
+    "works_contracts": 60,
+    "stratum": "ongoing",
+    "country_rank": 1,
+    "stratum_rank": 5,
+    "wds_total": 62,
+    "explicit_project_records": 62,
+    "discovery_incomplete": false,
+    "available_types": {
+      "PLAN": 35,
+      "ISR": 8,
+      "PAD": 1
+    },
+    "selected_types": {
+      "ISR": 2,
+      "PAD": 1,
+      "PLAN": 2
+    },
+    "selection_reason": "ECA IPF, observed works awards, closing/status and country-diversified stratum"
+  },
+  {
+    "project_id": "P166302",
+    "project_name": "Strengthening Disaster Risk Management Project",
+    "country": "Romania",
+    "status": "Active",
+    "region": "europe and central asia",
+    "board_date": "2018-07-24",
+    "closing_date": "2027-06-30",
+    "works_contracts": 58,
+    "stratum": "ongoing",
+    "country_rank": 1,
+    "stratum_rank": 6,
+    "wds_total": 132,
+    "explicit_project_records": 132,
+    "discovery_incomplete": false,
+    "available_types": {
+      "PLAN": 91,
+      "ISR": 18,
+      "PAD": 1
+    },
+    "selected_types": {
+      "ISR": 2,
+      "PAD": 1,
+      "PLAN": 2
+    },
+    "selection_reason": "ECA IPF, observed works awards, closing/status and country-diversified stratum"
+  }
+]

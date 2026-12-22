@@ -1,0 +1,19 @@
+{
+  "summary": [
+    {
+      "method": "corrected_rrf",
+      "n": 12,
+      "recall@5": 0.5,
+      "precision@5": 0.1167,
+      "mrr@5": 0.3222,
+      "ndcg@5": 0.3656,
+      "recall@10": 0.75,
+      "precision@10": 0.0917,
+      "mrr@10": 0.3563,
+      "ndcg@10": 0.4471,
+      "page_hit_at_10": 0.75,
+      "source_correctness_at_10": 1.0,
+      "median_stage_ms": 0.042
+    }
+  ]
+}

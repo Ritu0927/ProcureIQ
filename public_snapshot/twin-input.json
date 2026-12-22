@@ -1,0 +1,212 @@
+{
+  "trials": 20000,
+  "seed": 42,
+  "deadline_days": 150,
+  "scenario_description": "Hypothetical works schedule in elapsed calendar days. These are illustrative user assumptions.",
+  "scenarios": [
+    {
+      "name": "base",
+      "activities": {
+        "design": {
+          "duration": {
+            "low": 18,
+            "mode": 28,
+            "high": 45
+          }
+        },
+        "market_sounding": {
+          "duration": {
+            "low": 8,
+            "mode": 13,
+            "high": 24
+          }
+        },
+        "clearance": {
+          "after": {
+            "design": 0,
+            "market_sounding": 0
+          },
+          "duration": {
+            "low": 6,
+            "mode": 10,
+            "high": 20
+          },
+          "buffer": 4
+        },
+        "tender": {
+          "after": {
+            "clearance": 0
+          },
+          "duration": 28
+        },
+        "evaluation": {
+          "after": {
+            "tender": 0
+          },
+          "duration": {
+            "low": 15,
+            "mode": 27,
+            "high": 57
+          }
+        },
+        "signature": {
+          "after": {
+            "evaluation": 3
+          },
+          "duration": {
+            "low": 6,
+            "mode": 10,
+            "high": 20
+          }
+        },
+        "mobilization": {
+          "after": {
+            "signature": 0
+          },
+          "duration": {
+            "low": 10,
+            "mode": 19,
+            "high": 29
+          }
+        }
+      },
+      "schedule_buffer": 5
+    },
+    {
+      "name": "staffed_evaluation",
+      "activities": {
+        "design": {
+          "duration": {
+            "low": 18,
+            "mode": 28,
+            "high": 45
+          }
+        },
+        "market_sounding": {
+          "duration": {
+            "low": 8,
+            "mode": 13,
+            "high": 24
+          }
+        },
+        "clearance": {
+          "after": {
+            "design": 0,
+            "market_sounding": 0
+          },
+          "duration": {
+            "low": 6,
+            "mode": 10,
+            "high": 20
+          },
+          "buffer": 4
+        },
+        "tender": {
+          "after": {
+            "clearance": 0
+          },
+          "duration": 28
+        },
+        "evaluation": {
+          "after": {
+            "tender": 0
+          },
+          "duration": {
+            "low": 14,
+            "mode": 21,
+            "high": 40
+          }
+        },
+        "signature": {
+          "after": {
+            "evaluation": 3
+          },
+          "duration": {
+            "low": 6,
+            "mode": 10,
+            "high": 20
+          }
+        },
+        "mobilization": {
+          "after": {
+            "signature": 0
+          },
+          "duration": {
+            "low": 10,
+            "mode": 19,
+            "high": 29
+          }
+        }
+      },
+      "schedule_buffer": 5
+    },
+    {
+      "name": "approval_delay",
+      "activities": {
+        "design": {
+          "duration": {
+            "low": 18,
+            "mode": 28,
+            "high": 45
+          }
+        },
+        "market_sounding": {
+          "duration": {
+            "low": 8,
+            "mode": 13,
+            "high": 24
+          }
+        },
+        "clearance": {
+          "after": {
+            "design": 0,
+            "market_sounding": 0
+          },
+          "duration": {
+            "low": 13,
+            "mode": 21,
+            "high": 36
+          },
+          "buffer": 4
+        },
+        "tender": {
+          "after": {
+            "clearance": 0
+          },
+          "duration": 28
+        },
+        "evaluation": {
+          "after": {
+            "tender": 0
+          },
+          "duration": {
+            "low": 15,
+            "mode": 27,
+            "high": 57
+          }
+        },
+        "signature": {
+          "after": {
+            "evaluation": 3
+          },
+          "duration": {
+            "low": 6,
+            "mode": 10,
+            "high": 20
+          }
+        },
+        "mobilization": {
+          "after": {
+            "signature": 0
+          },
+          "duration": {
+            "low": 10,
+            "mode": 19,
+            "high": 29
+          }
+        }
+      },
+      "schedule_buffer": 5
+    }
+  ]
+}

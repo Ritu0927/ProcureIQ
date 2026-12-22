@@ -1,0 +1,72 @@
+[
+  {
+    "project_id": "P146970",
+    "document_id": "WDS:40067350",
+    "page": 9,
+    "category": "implementation_bottleneck",
+    "role": "retrospective",
+    "start": 49,
+    "length": 60,
+    "anchor_sha256": "e647ed77455e0b32216447d3a545e88cae7339d9a493eaf39f0b79569866787e"
+  },
+  {
+    "project_id": "P163592",
+    "document_id": "WDS:40078087",
+    "page": 17,
+    "category": "market_constraint",
+    "role": "retrospective",
+    "start": 285,
+    "length": 66,
+    "anchor_sha256": "a1fa729f8b27c86c4178f10e2f0a943fd84eeec4374044136e2708a94971e9b4"
+  },
+  {
+    "project_id": "P093775",
+    "document_id": "WDS:34393530",
+    "page": 15,
+    "category": "reported_delay_cause",
+    "role": "retrospective",
+    "start": 111,
+    "length": 45,
+    "anchor_sha256": "b86982555590c4b26e28949494d95c348e5dea539f45ed4ef58615f30853367e"
+  },
+  {
+    "project_id": "P147521",
+    "document_id": "WDS:40041341",
+    "page": 15,
+    "category": "implementation_bottleneck",
+    "role": "retrospective",
+    "start": 323,
+    "length": 35,
+    "anchor_sha256": "015e4d27aa13acaba15696c358ca188ea2728267d6e9cdc78df5a04bd714adc3"
+  },
+  {
+    "project_id": "P170178",
+    "document_id": "WDS:33609385",
+    "page": 61,
+    "category": "planning_problem",
+    "role": "planning_source",
+    "start": 1333,
+    "length": 43,
+    "anchor_sha256": "b171333374cb2bbf47b4b43c564c7424056e3cfe2f79f036edf0b308665496d0"
+  },
+  {
+    "project_id": "P146970",
+    "document_id": "WDS:24119472",
+    "page": 25,
+    "category": "capacity",
+    "role": "planning_source",
+    "start": 388,
+    "length": 43,
+    "anchor_sha256": "c72e61cb6d46a84580bd301b63a3c208eff502f844b2b790a356b39d9be6017c"
+  },
+  {
+    "project_id": "P163592",
+    "document_id": "WDS:29763935",
+    "page": 26,
+    "category": "capacity",
+    "role": "planning_source",
+    "start": 305,
+    "length": 52,
+    "anchor_sha256": "dfb52fdaee35fbdc7a7050e15b06f038fb907e1387ff4b0e95c992639e91a33b"
+  }
+]

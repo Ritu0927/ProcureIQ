@@ -1,4 +1,5 @@
 """Official taxonomy matches and idempotent filtering at contract grain."""
+import json
 from decimal import Decimal
 from pathlib import Path
 from types import SimpleNamespace
@@ -40,11 +41,21 @@ def test_multiple_sector_rows_do_not_duplicate_contracts():
 
 
 def test_public_dashboard_and_copilot_match():
-    warehouses = list(Path("data/warehouse/releases").glob("47ff*/procureiq.duckdb"))
-    documents = list(Path("data/documents/releases").glob("418b*/documents.duckdb"))
-    if not warehouses or not documents:
-        pytest.skip("Stage the audited runtime release")
-    paths = SimpleNamespace(warehouse=warehouses[0],documents=documents[0])
+    warehouse_report = Path("reports/phase3-metrics.json")
+    document_report = Path("reports/phase4/phase4-metrics.json")
+    if warehouse_report.is_file() and document_report.is_file():
+        base = json.loads(warehouse_report.read_text())["release_id"]
+        release = json.loads(document_report.read_text())["release_id"]
+        paths = SimpleNamespace(
+            warehouse=Path("data/warehouse/releases") / base / "procureiq.duckdb",
+            documents=Path("data/documents/releases") / release / "documents.duckdb",
+        )
+    else:
+        warehouses = list(Path("data/warehouse/releases").glob("47ff*/procureiq.duckdb"))
+        documents = list(Path("data/documents/releases").glob("418b*/documents.duckdb"))
+        if not warehouses or not documents:
+            pytest.skip("Stage the audited runtime release")
+        paths = SimpleNamespace(warehouse=warehouses[0], documents=documents[0])
     unfiltered = portfolio(paths,Filters())["summary"]
     assert unfiltered["contracts"] == 287003
     assert Decimal(unfiltered["eligible_usd"]) == Decimal("134303597682.27")
