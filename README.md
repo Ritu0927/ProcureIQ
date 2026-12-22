@@ -7,7 +7,7 @@ A signed contract tells you who won and how much was awarded. A project report m
 
 ![Portfolio Overview with signing dates, eligible value and award distribution](docs/assets/portfolio.png)
 
-**[Explore the workflows](#04-product-walkthrough) · [Inspect the evidence](#08-evaluation-and-benchmarks) · [Run on public data](#12-getting-started)**
+**[Explore the workflows](#04-product-walkthrough) · [Databricks](#databricks--enterprise-lakehouse-integration) · [Inspect the evidence](#08-evaluation-and-benchmarks) · [Run on public data](#12-getting-started)**
 
 > **Run locally with public data.** Rebuild the portfolio from the included Parquet inputs and original World Bank documents. No cloud account is required. A small fictional fixture is available for testing.
 
@@ -106,6 +106,35 @@ flowchart TB
 ```
 
 [Request paths and deployment boundaries](docs/architecture.md)
+
+## Databricks & Enterprise Lakehouse Integration
+
+**DuckDB is the default for the public application.** The optional Databricks path lets a team share versioned Delta Lake tables through Unity Catalog and query them from a SQL Warehouse. Release checks let engineers compare warehouse results against the same local procurement snapshot.
+
+```mermaid
+flowchart TD
+  A[Local Parquet exports and release manifest] -->|Upload| B[Unity Catalog volume]
+  B --> C[Bronze · Delta tables]
+  C --> D[Silver · Normalization checks]
+  D --> E[Gold · Analytics views]
+  E --> F[Quality, evidence and release checks]
+  F -->|Validated release| G[Databricks SQL Warehouse]
+  H[FastAPI analytics tools] -->|Read-only SQL Connector| G
+```
+
+The [exporter](procureiq/lakehouse_export.py) prepares a snapshot for upload. The [notebooks](databricks/notebooks) load source records into **Bronze** with ingestion metadata. **Silver** imports normalized records and [reconciles keys](databricks/sql/silver_core.sql) against raw values. **Gold** exposes [contract and portfolio views](databricks/sql/gold.sql). The [job definition](databricks/jobs/phase6b.json) orders these stages and the subsequent checks.
+
+**Switching supported analytics to Databricks**
+
+1. Follow the [setup guide](docs/distribution.md#optional-services-and-boundaries). Prepare a matching local release, upload manifest, validated Gold release and historical H2 tables. Public setup alone does not provision these resources.
+2. Install the connector alongside the API with `python -m pip install -r requirements/web.txt -r requirements/databricks.txt`.
+3. In the API shell, unset `PROCUREIQ_DEMO`. Set `DATABRICKS_SERVER_HOSTNAME` and `DATABRICKS_HTTP_PATH` from the SQL Warehouse connection details, plus `PROCUREIQ_DATABRICKS_CATALOG`. Export `PROCUREIQ_DATA_BACKEND=databricks` and restart FastAPI. Authenticate through Databricks OAuth with warehouse access and read permissions.
+
+The [SQL Connector adapter](procureiq/copilot/lakehouse.py) checks release identifiers before issuing parameterized queries. Document retrieval stays local.
+
+**Previous validation.** The [recorded Phase 6B summary](procureiq/api/main.py) reports 101 matches and zero failures. A separate [H2 comparison](public_snapshot/parity.json) matched 35 of 35 checks using transcribed workspace results. Neither establishes live connectivity for this release.
+
+**Enterprise extension.** A team could schedule snapshot uploads and job runs, then size warehouse compute for concurrent reviewers. The supplied job has no schedule. Concurrent performance remains unverified.
 
 ## 06. The intelligence behind ProcureIQ
 
