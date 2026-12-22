@@ -1,4 +1,4 @@
--r requirements.txt
+-r base.txt
 PyMuPDF==1.26.7
 numpy==2.3.5
 onnxruntime==1.32.0

@@ -1,4 +1,4 @@
--r requirements-documents.txt
+-r documents.txt
 scikit-learn==1.8.0
 docling==2.154.0
 # Existing parser benchmark, retrieval cache, and experiment chart dependencies.

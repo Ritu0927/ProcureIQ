@@ -1,4 +1,4 @@
--r requirements-feasibility.txt
+-r feasibility.txt
 pydantic==2.14.4
 langgraph==1.2.25
 faiss-cpu==1.13.2

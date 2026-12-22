@@ -261,13 +261,15 @@ docs/            Technical guides and browser captures
 
 ### Prepare the data once
 
+[requirements.txt](requirements.txt) installs the complete Python environment for public data. The profiles in [requirements/](requirements/) are for specialized workflows.
+
 ```sh
 git clone https://github.com/Ritu0927/ProcureIQ.git
 cd ProcureIQ
 python3.13 -m venv .venv
 . .venv/bin/activate
 python -m pip install --upgrade pip==26.3.1
-python -m pip install -r requirements-public.txt
+python -m pip install -r requirements.txt
 python -m pip check
 npm ci --prefix web
 unset PROCUREIQ_DEMO PROCUREIQ_DATA_BACKEND PROCUREIQ_API_URL
@@ -313,7 +315,7 @@ SQL, hybrid retrieval, extractive answers and schedule simulation work without g
 Use a separate clone and fresh Python 3.13 virtual environment. This smaller fixture runs without publisher or model downloads. It cannot reproduce the portfolio metrics.
 
 ```sh
-python -m pip install -r requirements-demo.txt -c requirements-demo.lock
+python -m pip install -r requirements/demo.txt
 npm ci --prefix web
 python -m demo.build
 PROCUREIQ_DEMO=1 python -m uvicorn procureiq.api.main:app --host 127.0.0.1 --port 8001

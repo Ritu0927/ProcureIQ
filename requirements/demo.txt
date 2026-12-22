@@ -1,6 +1,6 @@
-# Local application, synthetic fixture builder, and portfolio regression tests.
-# Source acquisition, OCR and Spark experiments have separate requirement files.
--r requirements.txt
+# Shared application runtime and synthetic fixture tools.
+-c demo.lock
+-r base.txt
 fastapi==0.165.0
 uvicorn==0.54.0
 pydantic==2.14.4

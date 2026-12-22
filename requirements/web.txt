@@ -1,4 +1,4 @@
--r requirements-intelligence.txt
+-r intelligence.txt
 fastapi==0.165.0
 uvicorn==0.54.0
 pytest==9.0.3

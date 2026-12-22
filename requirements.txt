@@ -1,3 +1,13 @@
-openpyxl==3.1.5
-duckdb==1.4.4
-pytz==2025.2
+# Complete public-data application. The shared runtime also supports the fictional demo.
+-r requirements/demo.txt
+
+# The shared runtime already includes the PDF, ONNX and tokenizer dependencies.
+rapidocr==3.10.0
+
+# Additional RapidOCR dependencies resolved in the public-data environment.
+colorlog==6.12.0
+omegaconf==2.4.0
+opencv-python-headless==5.1.0.95
+pyclipper==1.4.0
+shapely==2.2.0
+six==1.17.0
